@@ -4,10 +4,11 @@
 
 Burmese daily news summary — Myanmar, world, tech, computer, AI, Network & Telecom, Cybersecurity & CVE, Linux & Cloud and AI & Automation news, updated every morning. Previous editions are in `archive/`.
 
-## Structure (UI v1.3)
+## Structure (UI v1.4)
 
 - `index.html`, `assets/styles.css`, `assets/app.js` — UI design (do not regenerate daily)
 - `data/latest.json` — today's news data
+- `data/health.json` — update health (last/next update, validation, counts); written by `tools/write_health.py`
 - `data/archive-index.json` + `archive/YYYY-MM-DD.json` — past editions
 - `archive/YYYY-MM-DD.html` — preserved historical HTML editions
 - `tools/build_data.py YYYY-MM-DD` — convert the day's brief markdown to JSON data only
@@ -45,3 +46,16 @@ unknown fields are omitted, never invented, and `advisory_url` must be
 the verified official advisory. Old editions without the new categories
 keep rendering. Full rules + brief-markdown `CVE:` line format:
 `docs/schema-v1.3.md`.
+
+## Update health (V1.4)
+
+`data/health.json` (written by the daily cron via `tools/write_health.py`,
+the 5th data file of each push) records the last successful update, next
+scheduled update, edition date, per-category story counts, and the
+news/source-link/archive-backup validation results actually checked.
+The UI always shows the edition date + last update, and shows an
+"Update Delayed / နောက်ကျနေသည်" banner when today's edition has not
+arrived (Yangon date past edition date and past 08:00, edition 2+ days
+old, or health status delayed/failed) so stale news never looks new.
+Health panel: sidebar / bottom-nav "အခြေအနေ". Full schema + honesty
+rules: `docs/schema-v1.4.md`.

@@ -1,4 +1,5 @@
-/* DMS News MM — UI logic (V1.3 Network & Cybersecurity categories;
+/* DMS News MM — UI logic (V1.4 Update Health Monitoring;
+   V1.3 Network & Cybersecurity categories;
    V1.2 News Intelligence + Improved Search).
    Data lives in data/*.json + archive/*.json; this file never embeds news.
    A single-file preview may inject window.__DMS_EMBEDDED__ = {path: json}
@@ -18,7 +19,7 @@ const categories = [
 ];
 
 let latest = [], archiveArticles = [], editions = [], editionDate = '', updatedAt = '';
-let breaking = null, executiveSummary = [];
+let breaking = null, executiveSummary = [], health = null;
 let allArchiveLoaded = false, allArchiveLoading = false;
 let recentArchiveLoaded = false, recentArchiveLoading = false;
 
@@ -135,6 +136,97 @@ function article(n) {
     '<div class="article-actions"><button data-save="' + esc(n.id) + '" class="' + (bookmarks.has(n.id) ? 'saved' : '') + '" title="Bookmark" aria-label="' + (bookmarks.has(n.id) ? 'Remove bookmark' : 'Save article') + '" aria-pressed="' + bookmarks.has(n.id) + '">' + (bookmarks.has(n.id) ? '★' : '☆') + '</button>' +
     '<span class="share-row"><button data-sharefb="' + esc(n.id) + '" title="Facebook မှာ share" aria-label="Share on Facebook">f</button><button data-sharetg="' + esc(n.id) + '" title="Telegram မှာ share" aria-label="Share on Telegram">➤</button><button data-share="' + esc(n.id) + '" title="Link ကူးရန် / Share" aria-label="Copy link or share">↗</button></span>' +
     '</div></div></article>';
+}
+
+
+/* ===== V1.4: Update Health Monitoring =====
+   data/health.json is written by the daily cron (see docs/schema-v1.4.md).
+   If it is missing/unreadable the panel falls back to latest.json's
+   edition_date/updated_at and marks every validation "unknown" — a pass
+   is never invented client-side. Delayed rule (Asia/Yangon): health
+   status delayed/failed, OR today's Yangon date is after edition_date
+   and it is past 08:00 (07:15 schedule + buffer), OR the edition is
+   2+ days old at any time. window.__DMS_NOW__ (ISO string) overrides
+   the clock for tests/preview simulation only. */
+function yangonNow() {
+  const override = window.__DMS_NOW__;
+  const d = override ? new Date(override) : new Date();
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Yangon', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).formatToParts(d);
+  const v = {};
+  parts.forEach(x => { v[x.type] = x.value });
+  return { date: v.year + '-' + v.month + '-' + v.day, minutes: (+v.hour) * 60 + (+v.minute) };
+}
+function healthEdition() {
+  return (health && health.edition_date) || editionDate || '';
+}
+function isDelayed() {
+  if (health && (health.status === 'delayed' || health.status === 'failed')) return true;
+  const ed = healthEdition();
+  if (!ed) return false;
+  const now = yangonNow();
+  if (now.date <= ed) return false;
+  const days = Math.round((Date.parse(now.date + 'T00:00:00Z') - Date.parse(ed + 'T00:00:00Z')) / 864e5);
+  return days >= 2 || now.minutes >= 8 * 60;
+}
+function fmtDateTime(iso) {
+  if (!iso) return '—';
+  return String(iso).slice(0, 16).replace('T', ' ') + ' MMT';
+}
+function checkBadge(check) {
+  const st = check && check.status;
+  if (st === 'passed') return '<span class="health-badge ok">✓ အောင်မြင်</span>';
+  if (st === 'failed') return '<span class="health-badge bad">✕ မအောင်မြင်</span>';
+  return '<span class="health-badge unknown">? မစစ်ဆေးရသေး</span>';
+}
+function renderHealth() {
+  const delayed = isDelayed();
+  const ed = healthEdition();
+  const lastOk = (health && health.last_successful_update) || updatedAt || '';
+  const banner = $('delayedBanner');
+  if (banner) {
+    banner.hidden = !delayed;
+    if (delayed) banner.innerHTML = '<span class="delayed-label">⚠ Update Delayed / နောက်ကျနေသည်</span>' +
+      '<span>ယနေ့ edition အသစ် မရောက်သေးပါ။ အောက်ပါသတင်းများသည် <b>' + esc(ed || '—') +
+      ' edition</b> ဖြစ်ပြီး နောက်ဆုံး အောင်မြင်သော update မှာ <b>' + esc(fmtDateTime(lastOk)) + '</b> ဖြစ်သည်။</span>';
+  }
+  const ind = $('healthIndicator');
+  if (ind) {
+    ind.hidden = !ed;
+    ind.className = 'health-indicator' + (delayed ? ' is-delayed' : '');
+    ind.innerHTML = (delayed ? '⚠ ' : '✓ ') + 'Edition <b>' + esc(ed) + '</b> · နောက်ဆုံး update <b>' +
+      esc(fmtDateTime(lastOk)) + '</b>' +
+      (health && health.next_scheduled_update
+        ? ' · နောက် update <b>' + esc(fmtDateTime(health.next_scheduled_update)) + '</b>' : '') +
+      ' <button class="health-more" data-view="health">အခြေအနေ အသေးစိတ်</button>';
+  }
+  const el = $('healthSection'); if (!el) return;
+  const counts = (health && health.story_counts) || {};
+  const countRows = categories.map(c => {
+    const n = counts[c.id] !== undefined ? counts[c.id] : latest.filter(x => x.cat === c.id).length;
+    return '<div class="health-count"><span>' + esc(c.short) + '</span><b>' + esc(n) + '</b></div>';
+  }).join('');
+  const total = counts.total !== undefined ? counts.total : latest.length;
+  const row = (label, value, check) =>
+    '<div class="health-row"><span>' + label + '</span><div>' +
+    (value ? '<b>' + esc(value) + '</b>' : '') + (check ? checkBadge(check) : '') +
+    (check && check.note ? '<small>' + esc(check.note) + '</small>' : '') + '</div></div>';
+  el.innerHTML = '<div class="section-top"><h2>Update အခြေအနေ</h2><span class="subtle">UPDATE HEALTH</span></div>' +
+    (delayed
+      ? '<p class="health-alert">⚠ Update Delayed / နောက်ကျနေသည် — ယနေ့ edition အသစ် မရောက်သေးပါ။ ပြသနေသော သတင်းများသည် ' + esc(ed) + ' edition ဖြစ်သည်။</p>'
+      : '<p class="trend-note">နောက်ဆုံး update အောင်မြင်ပါသည်။ Edition ရက်စွဲကို အမြဲ ပြသထားသောကြောင့် သတင်းဟောင်းကို သတင်းအသစ်ဟု မှားယူနိုင်မည် မဟုတ်ပါ။</p>') +
+    row('Edition ရက်စွဲ', ed) +
+    row('နောက်ဆုံး အောင်မြင်သော update (Last successful update)', fmtDateTime(lastOk)) +
+    row('နောက် စီစဉ်ထားသော update (Next scheduled)', health ? fmtDateTime(health.next_scheduled_update) : '—') +
+    row('သတင်း စစ်ဆေးမှု (News validation)', '', health && health.news_validation) +
+    row('ရင်းမြစ် link စစ်ဆေးမှု (Source link validation)', '', health && health.source_link_validation) +
+    row('Archive backup', health && health.archive_backup && health.archive_backup.path, health && health.archive_backup) +
+    '<div class="health-row"><span>ကဏ္ဍအလိုက် သတင်းအရေအတွက် (စုစုပေါင်း ' + esc(total) + ' ပုဒ်)</span></div>' +
+    '<div class="health-counts">' + countRows + '</div>' +
+    (!health ? '<p class="trend-note">data/health.json ကို ဖတ်၍ မရပါ — edition အချက်အလက်ကိုသာ ပြသထားပြီး စစ်ဆေးမှုရလဒ်များကို မခန့်မှန်းပါ။</p>' : '') +
+    (health && health.note ? '<p class="trend-note">' + esc(health.note) + '</p>' : '');
 }
 
 function initNav() {
@@ -321,7 +413,7 @@ function setFocus(on) {
 function syncBottomNav() {
   document.querySelectorAll('#bottomNav button[data-bnav]').forEach(b => {
     const k = b.dataset.bnav;
-    b.classList.toggle('active', k === 'home' ? view === 'all' && !isSearching() : k === 'archive' ? view === 'archive' : false);
+    b.classList.toggle('active', k === 'home' ? view === 'all' && !isSearching() : k === 'archive' ? view === 'archive' : k === 'health' ? view === 'health' : false);
   });
 }
 
@@ -346,7 +438,7 @@ function render() {
   let base = searching ? allArticles()
     : view === 'saved' ? allArticles().filter(n => bookmarks.has(n.id))
     : view === 'archive' ? archiveArticles.filter(n => n.date === date)
-    : view === 'weekly' ? []
+    : view === 'weekly' || view === 'health' ? []
     : view === 'all' ? latest
     : latest.filter(n => n.cat === view);
   const matches = base.filter(n => matchesSearch(n) && matchesReadFilter(n));
@@ -354,6 +446,8 @@ function render() {
   if (!$('overview').hidden) { renderExecSummary(); renderTrending(); }
   $('archiveControls').hidden = view !== 'archive' || searching;
   if (view === 'archive' && !searching) renderCalendar();
+  const healthEl = $('healthSection');
+  if (healthEl) { healthEl.hidden = view !== 'health' || searching; if (!healthEl.hidden) renderHealth(); }
   const weeklyEl = $('weeklySection');
   if (weeklyEl) {
     weeklyEl.hidden = view !== 'weekly' || searching;
@@ -362,25 +456,27 @@ function render() {
   syncBottomNav();
   $('pageTitle').textContent = searching ? 'ရှာဖွေမှု' : view === 'saved' ? 'သိမ်းထားသော သတင်းများ'
     : view === 'archive' ? 'ယခင်ရက်စွဲ သတင်းများ' : view === 'weekly' ? 'တစ်ပတ်တာ အနှစ်ချုပ်'
+    : view === 'health' ? 'Update အခြေအနေ'
     : view === 'all' ? 'ယနေ့ မနက်ခင်းသတင်း' : getCat(view).label;
   $('feedTitle').textContent = searching ? 'ရှာဖွေမှု ရလဒ်များ' : view === 'saved' ? 'သိမ်းထားသည်'
     : view === 'archive' ? 'ရက်စွဲအလိုက် သတင်းများ' : view === 'weekly' ? 'တစ်ပတ်တာ အနှစ်ချုပ်'
+    : view === 'health' ? 'Update အခြေအနေ'
     : view === 'all' ? 'နောက်ဆုံးရ သတင်းများ' : getCat(view).label;
   $('resultCount').textContent = view === 'weekly' && !searching
     ? recentPool().length + ' ပုဒ် (၇ ရက်)' : matches.length + ' ပုဒ်';
-  $('filters').hidden = searching || ['archive', 'saved', 'weekly'].includes(view);
+  $('filters').hidden = searching || ['archive', 'saved', 'weekly', 'health'].includes(view);
   $('filters').innerHTML = [{ id: 'all', short: 'အားလုံး' }, ...categories].map(c =>
     '<button class="filter ' + (c.id === view ? 'active' : '') + '" data-view="' + c.id + '">' + esc(c.short) + '</button>').join('');
   const rf = $('readFilters');
   if (rf) {
-    rf.hidden = view === 'weekly' && !searching;
+    rf.hidden = (view === 'weekly' || view === 'health') && !searching;
     const unread = latest.filter(n => !readIds.has(n.id)).length;
     rf.querySelectorAll('button[data-readfilter]').forEach(b => {
       b.classList.toggle('active', b.dataset.readfilter === readFilter);
       if (b.dataset.readfilter === 'unread') b.textContent = '● မဖတ်ရသေး (' + unread + ')';
     });
   }
-  $('feed').hidden = view === 'weekly' && !searching;
+  $('feed').hidden = (view === 'weekly' || view === 'health') && !searching;
   $('feed').className = 'feed' + (mode === 'list' ? ' list' : '');
   $('cardMode').classList.toggle('selected', mode === 'card');
   $('listMode').classList.toggle('selected', mode === 'list');
@@ -562,6 +658,7 @@ document.addEventListener('click', async e => {
     const k = b.dataset.bnav;
     if (k === 'home') changeView('all');
     else if (k === 'archive') changeView('archive');
+    else if (k === 'health') changeView('health');
     else if (k === 'sections') { $('sidebar').classList.add('open'); $('backdrop').hidden = false }
     else if (k === 'search') { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('search').focus(), 350) }
     else if (k === 'theme') { theme = theme === 'dark' ? 'light' : 'dark'; setTheme() }
@@ -649,10 +746,12 @@ async function init() {
   const fb = $('jsFallback'); if (fb) fb.hidden = true;
   setTheme(); setFont(); setFocus(focusMode);
   try {
-    const [j, idx] = await Promise.all([
+    const [j, idx, h] = await Promise.all([
       fetchJson('data/latest.json'),
-      fetchJson('data/archive-index.json').catch(() => ({ editions: [] }))
+      fetchJson('data/archive-index.json').catch(() => ({ editions: [] })),
+      fetchJson('data/health.json').catch(() => null)
     ]);
+    health = h;
     latest = j.articles || [];
     breaking = j.breaking || null;
     executiveSummary = Array.isArray(j.executive_summary) ? j.executive_summary : [];
@@ -664,7 +763,7 @@ async function init() {
       ? new Date(editionDate + 'T00:00:00+06:30').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Yangon' }).toUpperCase()
       : '';
     $('updatedAt').textContent = 'Update · ' + (updatedAt ? updatedAt.slice(0, 16).replace('T', ' ') : editionDate) + ' MMT';
-    initNav(); render();
+    initNav(); renderHealth(); render();
     loadRecentArchive(); /* trending / related / weekly pool, in background */
     if (location.hash.startsWith('#article=')) {
       const id = location.hash.slice(9);
