@@ -8,6 +8,7 @@ Burmese daily news summary — Myanmar, world, tech, computer, AI, Network & Tel
 
 - `index.html`, `assets/styles.css`, `assets/app.js` — UI design (do not regenerate daily)
 - `data/latest.json` — today's news data
+- `data/market.json` — gold / USD / fuel prices, shown **only** in the dedicated ဈေးနှုန်းများ (Prices) tab (sidebar, filter tab, mobile bottom nav), lazy-loaded when that tab is opened — never on the homepage/main view. Daily cron writes the same file unchanged.
 - `data/health.json` — update health (last/next update, validation, counts); written by `tools/write_health.py`
 - `data/archive-index.json` + `archive/YYYY-MM-DD.json` — past editions
 - `archive/YYYY-MM-DD.html` — preserved historical HTML editions
