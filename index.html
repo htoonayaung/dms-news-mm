@@ -2,24 +2,36 @@
 <html lang="my" data-theme="light">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="DMS News MM — Burmese daily news briefing"><title>DMS News MM | Daily Briefing</title><link rel="stylesheet" href="assets/styles.css"></head>
 <body>
+<div id="jsFallback" style="margin:16px;padding:14px 16px;border:1px solid #e2e7ef;border-radius:10px;background:#fff8e6;color:#5b4a12;font-size:.9rem;line-height:1.7">ခလုတ်များ (Tab / Icon) နှိပ်မရပါက ဤဖိုင်ကို ဖွင့်ထားသော app က JavaScript ကို ပိတ်ထားခြင်း ဖြစ်နိုင်သည်။ ဖိုင်ကို Safari / Chrome ဖြင့် ဖွင့်ပါ၊ သို့မဟုတ် live website ကို သုံးပါ — https://htoonayaung.github.io/dms-news-mm/</div>
 <div class="shell">
 <aside class="sidebar" id="sidebar">
 <a class="brand" href="#" id="home"><span class="logo">D<span>.</span></span><span><b>DMS NEWS</b><small>MYANMAR DAILY BRIEFING</small></span></a>
 <div class="side-caption">နေ့စဉ် သတင်းများ</div>
 <nav id="nav"></nav>
 <div class="side-caption library-label">သတင်းမှတ်တမ်း</div>
-<nav><button class="nav-link" data-view="archive"><span class="nav-icon">▦</span>ယခင်သတင်းများ</button><button class="nav-link" data-view="saved"><span class="nav-icon">♧</span>သိမ်းထားသောသတင်း <span class="nav-count" id="savedCount">0</span></button></nav>
+<nav><button class="nav-link" data-view="weekly"><span class="nav-icon">▤</span>တစ်ပတ်တာ အနှစ်ချုပ်</button><button class="nav-link" data-view="archive"><span class="nav-icon">▦</span>ယခင်သတင်းများ</button><button class="nav-link" data-view="saved"><span class="nav-icon">♧</span>သိမ်းထားသောသတင်း <span class="nav-count" id="savedCount">0</span></button></nav>
 <div class="side-bottom"><div class="status-box"><span class="status-dot"></span><div><b>နေ့တိုင်း Update</b><small>မနက် ၇:၁၅ MMT</small></div></div><p>© 2026 DMS News MM</p></div>
 </aside>
 <div class="workspace">
-<header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="menu" aria-label="Open menu">☰</button><span class="edition-label">DMS / <b>Daily Briefing</b></span></div><div class="top-actions"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="သတင်း ရှာဖွေရန်..." aria-label="Search news"></label><button class="icon-btn" id="font" title="Change font size" aria-label="Change font size">A<span class="small">a</span></button><button class="icon-btn" id="focusBtn" title="အာရုံစိုက်ဖတ်ရန် (Focus mode)" aria-label="Toggle focus reading mode" aria-pressed="false">◎</button><button class="icon-btn" id="theme" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">☾</button></div></header>
+<header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="menu" aria-label="Open menu">☰</button><span class="edition-label">DMS / <b>Daily Briefing</b></span></div><div class="top-actions"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="သတင်း ရှာဖွေရန်..." aria-label="Search news"></label><button class="icon-btn adv-toggle" id="advToggle" title="အဆင့်မြင့် ရှာဖွေမှု (Advanced search)" aria-label="Toggle advanced search" aria-expanded="false">⚙</button><button class="icon-btn" id="font" title="Change font size" aria-label="Change font size">A<span class="small">a</span></button><button class="icon-btn" id="focusBtn" title="အာရုံစိုက်ဖတ်ရန် (Focus mode)" aria-label="Toggle focus reading mode" aria-pressed="false">◎</button><button class="icon-btn" id="theme" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">☾</button></div></header>
 <main>
+<section class="adv-panel" id="advPanel" hidden aria-label="Advanced search">
+<div class="adv-field adv-keyword"><label for="advKeyword">စာလုံး / အကြောင်းအရာ</label><input id="advKeyword" type="search" placeholder="ဥပမာ — Cisco, AI chip, လေကြောင်း"></div>
+<div class="adv-field"><label for="advCat">ကဏ္ဍ</label><select id="advCat"></select></div>
+<div class="adv-field"><label for="advFrom">ရက်စွဲ မှ</label><input id="advFrom" type="date"></div>
+<div class="adv-field"><label for="advTo">ရက်စွဲ ထိ</label><input id="advTo" type="date"></div>
+<button class="adv-clear" id="advClear">ရှင်းလင်းရန်</button>
+<p class="adv-note">ယနေ့ + မှတ်တမ်း (archive) အားလုံးတွင် ရှာဖွေသည်။</p>
+</section>
 <div class="intro"><div><div class="eyebrow" id="editionDate"></div><h1 id="pageTitle">ယနေ့ မနက်ခင်းသတင်း</h1><p>မြန်မာနှင့် ကမ္ဘာ့သတင်းများကို တစ်နေရာတည်းမှာ ဖတ်ရှုပါ။</p></div><div class="issue"><span>◷</span><div><b>Morning Edition</b><small id="updatedAt">07:15 MMT</small></div></div></div>
 <div class="breaking" id="breaking" hidden></div><section class="info-strip" id="infoStrip" hidden></section><div class="preview-note" id="loadError" hidden></div>
 <div id="overview"><section class="stats" id="stats"></section>
-<div class="feature-grid"><article class="featured" id="featured"></article><section class="brief"><div class="section-top"><h2>အမြန်ဖတ်ရန်</h2><span class="subtle">QUICK BRIEF</span></div><div id="briefList"></div></section></div></div>
+<div class="feature-grid"><article class="featured" id="featured"></article><section class="brief"><div class="section-top"><h2>အမြန်ဖတ်ရန်</h2><span class="subtle">QUICK BRIEF</span></div><div id="briefList"></div></section></div>
+<section class="intel" id="execSummary" hidden></section><section class="intel" id="trending" hidden></section></div>
+<section class="intel weekly" id="weeklySection" hidden></section>
 <div class="section-top feed-title"><div><h2 id="feedTitle">နောက်ဆုံးရ သတင်းများ</h2><p id="resultCount"></p></div><div class="seg"><button id="cardMode" class="selected">▦ <span>Cards</span></button><button id="listMode">☰ <span>List</span></button></div></div>
 <div class="filters" id="filters"></div>
+<div class="read-filters" id="readFilters" aria-label="Read filter"><button data-readfilter="all" class="active">အားလုံး</button><button data-readfilter="unread">● မဖတ်ရသေး</button><button data-readfilter="read">✓ ဖတ်ပြီး</button></div>
 <div class="archive-controls" id="archiveControls" hidden><div class="archive-picker"><label for="archiveDate">ရက်စွဲ ရွေးချယ်ရန်</label><select id="archiveDate"></select></div><div class="calendar" id="archiveCalendar" aria-label="Archive calendar"></div></div>
 <div class="feed" id="feed"></div>
 <footer> DMS News MM <span>·</span> နေ့တိုင်း မနက် ၇:၁၅ (မြန်မာစံတော်ချိန်) update လုပ်သည်။</footer>

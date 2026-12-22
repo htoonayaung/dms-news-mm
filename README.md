@@ -4,7 +4,7 @@
 
 Burmese daily news summary — Myanmar, world, tech, computer and AI news, updated every morning. Previous editions are in `archive/`.
 
-## Structure (UI v1)
+## Structure (UI v1.2)
 
 - `index.html`, `assets/styles.css`, `assets/app.js` — UI design (do not regenerate daily)
 - `data/latest.json` — today's news data
@@ -22,3 +22,14 @@ load from the story's own source (e.g. a YouTube thumbnail
 `https://i.ytimg.com/vi/<id>/hqdefault.jpg`); never invent or guess URLs.
 In a brief markdown, put `![credit](image-url)` on its own line under a story
 and `tools/build_data.py` will emit the fields. Max ~3 featured images/day.
+
+## Story schema (V1.2)
+
+News Intelligence + Improved Search: executive summary (top 5), source
+verification, frequently-covered topics (not readership), related news,
+read/unread, advanced search, weekly digest, text-to-speech. Optional new
+fields: edition-level `executive_summary [{id, summary}]` and per-article
+`source`, `published_at` (only when the source itself is dated — never
+guessed), `tags[]`. Full rules: `docs/schema-v1.2.md`. Trending and the
+weekly digest are computed client-side from the edition/archive JSONs —
+no extra data files for the daily cron to maintain.

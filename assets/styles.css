@@ -72,3 +72,83 @@ dialog.focus .reader-body h2{font-size:1.8rem}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
   .calendar{max-width:none}
 }
+
+/* ===== V1.2 News Intelligence + Improved Search ===== */
+/* Executive summary / trending / weekly panels */
+.intel{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:20px;margin:14px 0}
+.intel h2{margin:0;font-size:1.15rem}
+.exec-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.exec-item{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start}
+.exec-item:first-child{border-top:0}
+.exec-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;display:grid;place-items:center}
+.exec-item.is-read .exec-num{background:var(--muted)}
+.exec-item.is-read .exec-title{color:var(--muted)}
+.exec-title{font-weight:800;text-align:left;padding:0;font-size:1rem;line-height:1.55}
+.exec-title:hover{color:var(--accent)}
+.exec-item p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.trend-note{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
+.trend-list{display:flex;flex-wrap:wrap;gap:9px}
+.trend-chip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:9px 13px;text-align:left}
+.trend-chip:hover{outline:2px solid var(--accent)}
+.trend-chip.static{cursor:default}
+.trend-chip.static:hover{outline:0}
+.trend-chip b{font-size:.95rem}
+.trend-chip small{color:var(--muted);font-size:.72rem}
+.weekly-sub{margin:18px 0 10px;font-size:1rem}
+.weekly-day{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.weekly-day h3{margin:10px 0 2px;font-size:1rem}
+.weekly-day h3 small{color:var(--muted);font-weight:600}
+.weekly-row:last-child,.related-row:last-child{border-bottom:0}
+/* Source verification + tags */
+.source-line{color:var(--muted);font-size:.75rem;margin-top:8px}
+.reader-note .source-line{margin-top:4px}
+.tag-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag-chip{background:var(--sub);color:var(--accent);border-radius:99px;padding:3px 10px;font-size:.75rem;font-weight:700}
+.tag-chip:hover{outline:1.5px solid var(--accent)}
+/* Read / unread */
+.read-badge{margin-left:auto;font-size:.7rem;font-weight:800;color:var(--accent);white-space:nowrap}
+.article.is-read .read-badge{color:var(--muted)}
+.article.is-read h3 button{color:var(--muted)}
+.article.is-read .summary{opacity:.72}
+.read-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.read-filters button{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.read-filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+/* Advanced search */
+.adv-toggle{font-size:1rem}
+.adv-panel{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:16px;margin-bottom:20px}
+.adv-panel[hidden]{display:none}
+.adv-field{display:flex;flex-direction:column;gap:5px}
+.adv-field label{font-size:.75rem;font-weight:800;color:var(--muted)}
+.adv-field input,.adv-field select{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:9px 11px;min-height:42px}
+.adv-keyword{flex:1 1 220px}
+.adv-keyword input{width:100%}
+.adv-clear{border:1px solid var(--line);border-radius:9px;padding:9px 16px;font-weight:800;min-height:42px;background:var(--sub)}
+.adv-note{flex-basis:100%;margin:0;color:var(--muted);font-size:.78rem}
+/* Reader: TTS + related */
+.tts-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.tts-btn{background:var(--accent);color:#fff;border-radius:99px;padding:10px 18px;font-weight:800;font-size:.9rem}
+.tts-note{color:var(--muted);font-size:.78rem}
+.related{margin-top:24px;border-top:1px solid var(--line);padding-top:6px}
+.related h3{margin:12px 0 2px;font-size:1.02rem}
+/* Focus mode hides intelligence chrome too */
+body.focus-mode .intel,body.focus-mode .adv-panel,body.focus-mode .read-filters,body.focus-mode .tag-chips{display:none!important}
+@media(max-width:600px){
+  .intel{padding:16px}
+  .exec-item{gap:10px}
+  .exec-num{width:29px;height:29px}
+  .adv-panel{padding:13px}
+  .adv-field{flex:1 1 42%}
+  .adv-keyword{flex-basis:100%}
+  .trend-chip{flex:1 1 44%}
+  .read-badge{font-size:.65rem}
+}
+
+/* Mobile tap fix 2026-12-22: article footer (read link + source + share
+   actions) could exceed phone width, expanding the layout viewport and
+   pushing the fixed bottom nav off-screen so taps missed. Wrap footer,
+   allow source link to shrink, and guard against horizontal overflow. */
+html,body{overflow-x:hidden}
+.article-footer{flex-wrap:wrap}
+.article-footer .source-link{min-width:0;overflow-wrap:anywhere}
+.article-actions{margin-left:auto;flex:none}
+.article,.article h3,.article .summary{min-width:0;overflow-wrap:break-word}

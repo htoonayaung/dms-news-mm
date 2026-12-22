@@ -31,6 +31,7 @@ def cat_id(heading):
     return None
 
 articles, cur = [], None
+executive_summary = []  # V1.2: from "Exec: ..." lines under stories (max 5)
 for line in text.splitlines():
     if line.startswith("## "):
         cur = cat_id(line[3:].strip())
@@ -43,6 +44,7 @@ for line in text.splitlines():
                 "id": f"{date}-{aid}", "cat": cur, "title": title, "summary": "",
                 "source_url": url,
                 "source_name": urlparse(url).netloc.replace("www.", ""),
+                "source": urlparse(url).netloc.replace("www.", ""),
                 "date": date, "mins": 2,
             })
     elif line.strip().startswith("![") and cur and articles and articles[-1]["cat"] == cur:
@@ -50,6 +52,21 @@ for line in text.splitlines():
         if m:  # featured story image: ![credit](image-url) — only verified-loadable URLs
             articles[-1]["featured"] = True
             articles[-1]["image"] = {"url": m.group(2).strip(), "credit": m.group(1).strip()}
+    elif line.strip().startswith(("Tags:", "tags:")) and cur and articles and articles[-1]["cat"] == cur:
+        # V1.2: "Tags: tag one, tag two" — derived from the story's real content
+        tags = [t.strip() for t in line.strip().split(":", 1)[1].split(",") if t.strip()]
+        if tags:
+            articles[-1]["tags"] = tags[:6]
+    elif line.strip().startswith(("Published:", "published:")) and cur and articles and articles[-1]["cat"] == cur:
+        # V1.2: only when the source itself shows the date/time; never guess.
+        val = line.strip().split(":", 1)[1].strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?([+-]\d{2}:?\d{2}|Z)?)?", val):
+            articles[-1]["published_at"] = val.replace(" ", "T")
+    elif line.strip().startswith(("Exec:", "exec:")) and cur and articles and articles[-1]["cat"] == cur:
+        # V1.2: marks this story for the executive summary (order = brief order)
+        summary = line.strip().split(":", 1)[1].strip()
+        if summary and len(executive_summary) < 5:
+            executive_summary.append({"id": articles[-1]["id"], "summary": summary})
     elif line.strip() and cur and articles and articles[-1]["cat"] == cur \
             and not line.startswith(("မှတ်ချက်", "#", "---")):
         articles[-1]["summary"] = (articles[-1]["summary"] + " " + line.strip()).strip()
@@ -62,6 +79,8 @@ edition = {
     "updated_at": f"{date}T07:15:00+06:30",
     "articles": articles,
 }
+if executive_summary:
+    edition["executive_summary"] = executive_summary
 (site / "data").mkdir(exist_ok=True)
 (site / "archive").mkdir(exist_ok=True)
 payload = json.dumps(edition, ensure_ascii=False, indent=1)
