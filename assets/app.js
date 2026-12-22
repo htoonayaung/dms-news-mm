@@ -1,4 +1,5 @@
-/* DMS News MM — UI logic (V1.4 Update Health Monitoring;
+/* DMS News MM — UI logic (V2.0 PWA: install/offline/notifications;
+   V1.4 Update Health Monitoring;
    V1.3 Network & Cybersecurity categories;
    V1.2 News Intelligence + Improved Search).
    Data lives in data/*.json + archive/*.json; this file never embeds news.
@@ -742,9 +743,152 @@ async function loadInfoStrip() {
   if (cards.length) { el.innerHTML = cards.join(''); el.hidden = false; }
 }
 
+
+/* ===== V2.0 PWA: service worker, install, notifications =====
+   Honest limits: there is no push server. Notifications are local only —
+   when the app is open, reopened, or brought back to the foreground we
+   check data/health.json and notify once if the edition advanced.
+   Nothing arrives while the app is fully closed. On iOS, real Web Push
+   would need the installed PWA on iOS 16.4+ plus a push server (not
+   implemented). Permission is only requested from the opt-in button. */
+const isPreview = !!window.__DMS_EMBEDDED__;
+const isStandalone = () =>
+  (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ||
+  window.navigator.standalone === true;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let deferredInstall = null;
+
+function registerSW() {
+  if (isPreview || !('serviceWorker' in navigator)) return;
+  const okHost = location.protocol === 'https:' ||
+    ['localhost', '127.0.0.1'].includes(location.hostname);
+  if (!okHost) return; /* file:// preview: fail silently */
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+function pwaPanelVisible() {
+  if (stored('dms-news-pwa-dismissed', false) && !isPreview) return false;
+  if (isPreview) return true;
+  if (deferredInstall) return true;
+  if (isIOS() && !isStandalone()) return true;
+  if ('Notification' in window && Notification.permission === 'default') return true;
+  return false;
+}
+function renderPwa() {
+  const panel = $('pwaPanel'); if (!panel) return;
+  panel.hidden = !pwaPanelVisible();
+  const installBtn = $('pwaInstall'), notifyBtn = $('pwaNotify');
+  if (installBtn) {
+    installBtn.hidden = !(deferredInstall || isPreview);
+    installBtn.disabled = !deferredInstall;
+    installBtn.textContent = deferredInstall ? '⬇ Install လုပ်ရန်'
+      : '⬇ Install (live site မှာသာ ရမည်)';
+  }
+  const ios = $('pwaIos');
+  if (ios) ios.hidden = !((isIOS() && !isStandalone()) || isPreview);
+  if (notifyBtn) {
+    if (isPreview) {
+      notifyBtn.hidden = false; notifyBtn.disabled = true;
+      notifyBtn.textContent = '🔔 အသိပေးချက် (live site မှာသာ ဖွင့်နိုင်မည်)';
+    } else if (!('Notification' in window)) {
+      notifyBtn.hidden = false; notifyBtn.disabled = true;
+      notifyBtn.textContent = '🔔 အသိပေးချက် (ဤ browser မရပါ)';
+    } else if (Notification.permission === 'granted') {
+      notifyBtn.hidden = false; notifyBtn.disabled = true;
+      notifyBtn.textContent = '🔔 အသိပေးချက် ဖွင့်ထားပြီး ✓';
+    } else if (Notification.permission === 'denied') {
+      notifyBtn.hidden = false; notifyBtn.disabled = true;
+      notifyBtn.textContent = '🔔 အသိပေးချက် ပိတ်ထားသည် (browser settings မှာ ပြန်ဖွင့်ပါ)';
+    } else {
+      notifyBtn.hidden = false; notifyBtn.disabled = false;
+      notifyBtn.textContent = '🔔 အသိပေးချက် ဖွင့်ရန်';
+    }
+  }
+  const st = $('pwaStatus');
+  if (st && isStandalone()) st.textContent =
+    'App အဖြစ် install လုပ်ထားပြီးပါပြီ။ Internet မရှိလည်း နောက်ဆုံး edition ကို ဖတ်နိုင်သည် — edition ရက်စွဲကို အမြဲ ပြထားမည်။';
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredInstall = e; renderPwa();
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstall = null; toast('DMS News MM install လုပ်ပြီးပါပြီ'); renderPwa();
+});
+
+function bindPwa() {
+  const installBtn = $('pwaInstall'), notifyBtn = $('pwaNotify');
+  if (installBtn) installBtn.onclick = async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    try { await deferredInstall.userChoice; } catch { }
+    deferredInstall = null; renderPwa();
+  };
+  if (notifyBtn) notifyBtn.onclick = async () => {
+    if (!('Notification' in window) || isPreview) return;
+    let perm = Notification.permission;
+    if (perm === 'default') {
+      try { perm = await Notification.requestPermission(); } catch { }
+    }
+    if (perm === 'granted') {
+      persist('dms-news-notify-optin', true);
+      if (editionDate) persist('dms-news-last-edition', editionDate);
+      toast('အသိပေးချက် ဖွင့်ပြီးပါပြီ — edition အသစ်ရောက်ရင် app ဖွင့်ချိန်မှာ အသိပေးမည်');
+    }
+    renderPwa();
+  };
+  const dismiss = $('pwaDismiss');
+  if (dismiss) dismiss.onclick = () => {
+    persist('dms-news-pwa-dismissed', true);
+    const panel = $('pwaPanel'); if (panel) panel.hidden = true;
+  };
+  const reopen = $('pwaReopen');
+  if (reopen) reopen.onclick = () => {
+    persist('dms-news-pwa-dismissed', false);
+    renderPwa();
+    const panel = $('pwaPanel');
+    if (panel) { panel.hidden = false; panel.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkNewEdition();
+  });
+  setInterval(checkNewEdition, 30 * 60 * 1000);
+}
+
+let lastEditionCheck = 0;
+async function checkNewEdition() {
+  if (isPreview || !('Notification' in window)) return;
+  if (Notification.permission !== 'granted') return;
+  if (!stored('dms-news-notify-optin', false)) return;
+  const now = Date.now();
+  if (now - lastEditionCheck < 60 * 1000) return;
+  lastEditionCheck = now;
+  try {
+    const r = await fetch('data/health.json?fresh=' + now, { cache: 'no-store' });
+    if (!r.ok) return;
+    const h = await r.json();
+    const ed = h && h.edition_date;
+    if (!ed) return;
+    const seen = stored('dms-news-last-edition', '');
+    if (!seen) { persist('dms-news-last-edition', ed); return; }
+    if (ed > seen) {
+      persist('dms-news-last-edition', ed);
+      try {
+        new Notification('DMS News MM — edition အသစ် ရောက်ပါပြီ', {
+          body: ed + ' edition ကို ဖတ်ရန် app ကို refresh လုပ်ပါ။',
+          icon: 'icons/icon-192.png', tag: 'dms-edition-' + ed
+        });
+      } catch { }
+      toast('📰 ' + ed + ' edition အသစ် ရောက်ပါပြီ — refresh လုပ်ပါ');
+    }
+  } catch { }
+}
+
 async function init() {
   const fb = $('jsFallback'); if (fb) fb.hidden = true;
   setTheme(); setFont(); setFocus(focusMode);
+  registerSW(); bindPwa(); renderPwa();
   try {
     const [j, idx, h] = await Promise.all([
       fetchJson('data/latest.json'),
@@ -763,7 +907,10 @@ async function init() {
       ? new Date(editionDate + 'T00:00:00+06:30').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Yangon' }).toUpperCase()
       : '';
     $('updatedAt').textContent = 'Update · ' + (updatedAt ? updatedAt.slice(0, 16).replace('T', ' ') : editionDate) + ' MMT';
-    initNav(); renderHealth(); render();
+    initNav(); renderHealth(); render(); renderPwa();
+    if (editionDate && !stored('dms-news-last-edition', ''))
+      persist('dms-news-last-edition', editionDate);
+    checkNewEdition();
     loadRecentArchive(); /* trending / related / weekly pool, in background */
     if (location.hash.startsWith('#article=')) {
       const id = location.hash.slice(9);

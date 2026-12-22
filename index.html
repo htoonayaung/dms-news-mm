@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="my" data-theme="light">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="DMS News MM — Burmese daily news briefing"><title>DMS News MM | Daily Briefing</title><link rel="stylesheet" href="assets/styles.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="DMS News MM — Burmese daily news briefing"><title>DMS News MM | Daily Briefing</title><meta name="theme-color" content="#142a46"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DMS News MM"><link rel="stylesheet" href="assets/styles.css"></head>
 <body>
 <div id="jsFallback" style="margin:16px;padding:14px 16px;border:1px solid #e2e7ef;border-radius:10px;background:#fff8e6;color:#5b4a12;font-size:.9rem;line-height:1.7">ခလုတ်များ (Tab / Icon) နှိပ်မရပါက ဤဖိုင်ကို ဖွင့်ထားသော app က JavaScript ကို ပိတ်ထားခြင်း ဖြစ်နိုင်သည်။ ဖိုင်ကို Safari / Chrome ဖြင့် ဖွင့်ပါ၊ သို့မဟုတ် live website ကို သုံးပါ — https://htoonayaung.github.io/dms-news-mm/</div>
 <div class="shell">
@@ -24,6 +24,16 @@
 <p class="adv-note">ယနေ့ + မှတ်တမ်း (archive) အားလုံးတွင် ရှာဖွေသည်။</p>
 </section>
 <div class="intro"><div><div class="eyebrow" id="editionDate"></div><h1 id="pageTitle">ယနေ့ မနက်ခင်းသတင်း</h1><p>မြန်မာနှင့် ကမ္ဘာ့သတင်းများကို တစ်နေရာတည်းမှာ ဖတ်ရှုပါ။</p></div><div class="issue"><span>◷</span><div><b>Morning Edition</b><small id="updatedAt">07:15 MMT</small></div></div></div>
+<section class="pwa-panel" id="pwaPanel" hidden aria-label="Install app and notifications">
+<div class="pwa-text"><b>📱 App အဖြစ် သုံးရန် (Install · Offline · အသိပေးချက်)</b>
+<p id="pwaStatus">Home screen မှာ ထည့်ထားရင် app လို ဖွင့်နိုင်ပြီး internet မရှိလည်း နောက်ဆုံး edition ကို ဖတ်နိုင်သည်။</p>
+<p id="pwaIos" hidden>iPhone / iPad (Safari): အောက်ခြေ <b>Share (⬆)</b> ခလုတ်ကို နှိပ်ပြီး <b>“Add to Home Screen”</b> ကို ရွေးပါ။</p>
+<p id="pwaNotifNote">အသိပေးချက် (Notifications): app ဖွင့်ထားချိန် / ပြန်ဖွင့်ချိန်မှာ edition အသစ် ရောက်ရင် တစ်ကြိမ် အသိပေးမည်။ Push server မရှိသေးလို့ app လုံးဝ ပိတ်ထားချိန်မှာ မရောက်ပါ။ iOS မှာ web push အတွက် installed PWA + iOS 16.4+ လိုသည် (server push မလုပ်ရသေးပါ)။</p></div>
+<div class="pwa-actions">
+<button class="pwa-btn pwa-install" id="pwaInstall" hidden>⬇ Install လုပ်ရန်</button>
+<button class="pwa-btn" id="pwaNotify" hidden>🔔 အသိပေးချက် ဖွင့်ရန်</button>
+<button class="pwa-dismiss" id="pwaDismiss" aria-label="Dismiss install panel">✕</button>
+</div></section>
 <div class="delayed-banner" id="delayedBanner" role="alert" hidden></div><div class="health-indicator" id="healthIndicator" hidden></div><div class="breaking" id="breaking" hidden></div><section class="info-strip" id="infoStrip" hidden></section><div class="preview-note" id="loadError" hidden></div>
 <div id="overview"><section class="stats" id="stats"></section>
 <div class="feature-grid"><article class="featured" id="featured"></article><section class="brief"><div class="section-top"><h2>အမြန်ဖတ်ရန်</h2><span class="subtle">QUICK BRIEF</span></div><div id="briefList"></div></section></div>
@@ -35,7 +45,7 @@
 <div class="read-filters" id="readFilters" aria-label="Read filter"><button data-readfilter="all" class="active">အားလုံး</button><button data-readfilter="unread">● မဖတ်ရသေး</button><button data-readfilter="read">✓ ဖတ်ပြီး</button></div>
 <div class="archive-controls" id="archiveControls" hidden><div class="archive-picker"><label for="archiveDate">ရက်စွဲ ရွေးချယ်ရန်</label><select id="archiveDate"></select></div><div class="calendar" id="archiveCalendar" aria-label="Archive calendar"></div></div>
 <div class="feed" id="feed"></div>
-<footer><button class="footer-health" data-view="health">Update အခြေအနေ ကြည့်ရန်</button><br>DMS News MM <span>·</span> နေ့တိုင်း မနက် ၇:၁၅ (မြန်မာစံတော်ချိန်) update လုပ်သည်။</footer>
+<footer><button class="footer-health" data-view="health">Update အခြေအနေ ကြည့်ရန်</button> · <button class="footer-health" id="pwaReopen">📱 Install / အသိပေးချက်</button><br>DMS News MM <span>·</span> နေ့တိုင်း မနက် ၇:၁၅ (မြန်မာစံတော်ချိန်) update လုပ်သည်။</footer>
 </main>
 </div>
 </div>
