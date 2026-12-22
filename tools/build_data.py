@@ -19,7 +19,14 @@ else:
     brief = website_brief if website_brief.exists() else goal / "briefs" / f"{date}.md"
 text = brief.read_text(encoding="utf-8")
 
+# Order matters: more specific headings first (e.g. "AI နှင့် Automation"
+# must win over "AI သတင်း"). V1.3 headings are optional in a brief;
+# editions without them simply have no stories in the new categories.
 CATS = [
+    ("ကွန်ရက်နှင့် ဆက်သွယ်ရေး", "network"), ("Network & Telecom", "network"),
+    ("ဆိုက်ဘာလုံခြုံရေးနှင့် CVE", "security"), ("Cybersecurity & CVE", "security"),
+    ("Linux နှင့် Cloud", "linux"), ("Linux & Cloud", "linux"),
+    ("AI နှင့် Automation", "automation"), ("AI & Automation", "automation"),
     ("မြန်မာ့သတင်း", "mm"), ("နိုင်ငံတကာသတင်း", "world"),
     ("နည်းပညာသတင်း", "tech"), ("ကွန်ပျူတာသတင်း", "computer"),
     ("AI သတင်း", "ai"),
@@ -62,6 +69,32 @@ for line in text.splitlines():
         val = line.strip().split(":", 1)[1].strip()
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?([+-]\d{2}:?\d{2}|Z)?)?", val):
             articles[-1]["published_at"] = val.replace(" ", "T")
+    elif line.strip().startswith(("CVE:", "cve:")) and cur and articles and articles[-1]["cat"] == cur:
+        # V1.3 structured CVE fields, pipe-separated, trailing fields optional:
+        # CVE: CVE-2026-00000 | critical | 9.6 | affected product/versions | fixed version | https://official-advisory | exploited
+        # Only values verified from the official advisory; omit unknown
+        # trailing fields (use "-" for an unknown middle field). Never invent.
+        parts = [x.strip() for x in line.strip().split(":", 1)[1].split("|")]
+        if parts and re.fullmatch(r"CVE-\d{4}-\d{4,}", parts[0], re.I):
+            cve = {"id": parts[0].upper()}
+            def field(i):
+                return parts[i] if len(parts) > i and parts[i] not in ("", "-") else None
+            if field(1) and field(1).lower() in ("critical", "high", "medium", "low"):
+                cve["severity"] = field(1).lower()
+            if field(2):
+                try:
+                    cve["cvss"] = float(field(2))
+                except ValueError:
+                    pass
+            if field(3):
+                cve["affected"] = field(3)
+            if field(4):
+                cve["fixed"] = field(4)
+            if field(5) and field(5).startswith(("http://", "https://")):
+                cve["advisory_url"] = field(5)
+            if field(6) and field(6).lower() in ("exploited", "yes", "true"):
+                cve["exploited"] = True
+            articles[-1]["cve"] = cve
     elif line.strip().startswith(("Exec:", "exec:")) and cur and articles and articles[-1]["cat"] == cur:
         # V1.2: marks this story for the executive summary (order = brief order)
         summary = line.strip().split(":", 1)[1].strip()

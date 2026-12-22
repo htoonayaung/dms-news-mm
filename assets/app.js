@@ -1,4 +1,5 @@
-/* DMS News MM — UI logic (V1.2 News Intelligence + Improved Search).
+/* DMS News MM — UI logic (V1.3 Network & Cybersecurity categories;
+   V1.2 News Intelligence + Improved Search).
    Data lives in data/*.json + archive/*.json; this file never embeds news.
    A single-file preview may inject window.__DMS_EMBEDDED__ = {path: json}
    and fetchJson() will serve those paths without network (file:// safe). */
@@ -7,7 +8,13 @@ const categories = [
   { id: 'world', label: 'နိုင်ငံတကာသတင်း', short: 'နိုင်ငံတကာ', icon: '◎', color: '#3779d9' },
   { id: 'tech', label: 'နည်းပညာသတင်း', short: 'နည်းပညာ', icon: '⌘', color: '#0d969c' },
   { id: 'computer', label: 'ကွန်ပျူတာသတင်း', short: 'ကွန်ပျူတာ', icon: '▣', color: '#238a65' },
-  { id: 'ai', label: 'AI သတင်း', short: 'AI', icon: '✳', color: '#8b63d7' }
+  { id: 'ai', label: 'AI သတင်း', short: 'AI', icon: '✳', color: '#8b63d7' },
+  /* V1.3 categories. Old editions simply have no stories in these ids;
+     every render path below tolerates a category with zero stories. */
+  { id: 'network', label: 'ကွန်ရက်နှင့် ဆက်သွယ်ရေး', short: 'Network', icon: '⇅', color: '#b7791f' },
+  { id: 'security', label: 'ဆိုက်ဘာလုံခြုံရေးနှင့် CVE', short: 'CVE Alerts', icon: '⚠', color: '#c0392b' },
+  { id: 'linux', label: 'Linux နှင့် Cloud', short: 'Linux/Cloud', icon: '⌗', color: '#5b7c2a' },
+  { id: 'automation', label: 'AI နှင့် Automation', short: 'Automation', icon: '↻', color: '#a03d8f' }
 ];
 
 let latest = [], archiveArticles = [], editions = [], editionDate = '', updatedAt = '';
@@ -85,6 +92,37 @@ function imageFigure(n, cls, force) {
     (credit ? '<figcaption>ဓာတ်ပုံ — ' + esc(credit) + '</figcaption>' : '') + '</figure>';
 }
 
+
+/* ===== V1.3: structured CVE card =====
+   Optional article.cve {id, severity, cvss, affected, fixed,
+   advisory_url, advisory_name, exploited}. Every field is optional:
+   unknown fields are omitted, never invented. Severity drives the
+   badge colour; an unrecognised severity falls back to neutral. */
+const sevMeta = {
+  critical: { label: 'Critical', cls: 'sev-critical' },
+  high: { label: 'High', cls: 'sev-high' },
+  medium: { label: 'Medium', cls: 'sev-medium' },
+  low: { label: 'Low', cls: 'sev-low' }
+};
+function cveCard(n) {
+  const c = n.cve;
+  if (!c || typeof c !== 'object' || !c.id) return '';
+  const sev = sevMeta[String(c.severity || '').toLowerCase()] || { label: c.severity || '', cls: 'sev-unknown' };
+  const adv = safeUrl(c.advisory_url);
+  const rows = [];
+  if (c.affected) rows.push('<div class="cve-row"><span>ထိခိုက်သော product</span><b>' + esc(c.affected) + '</b></div>');
+  if (c.fixed) rows.push('<div class="cve-row"><span>ပြင်ဆင်ပြီး version</span><b>' + esc(c.fixed) + '</b></div>');
+  return '<section class="cve-card" aria-label="CVE အသေးစိတ်">' +
+    '<div class="cve-head"><span class="cve-id">' + esc(c.id) + '</span>' +
+    (sev.label ? '<span class="sev-badge ' + sev.cls + '">' + esc(sev.label) +
+      (c.cvss !== undefined && c.cvss !== null && c.cvss !== '' ? ' · CVSS ' + esc(c.cvss) : '') + '</span>' : '') +
+    (c.exploited ? '<span class="sev-badge sev-exploited">အသုံးချ တိုက်ခိုက်ခံနေရ</span>' : '') + '</div>' +
+    rows.join('') +
+    (adv ? '<a class="cve-adv" href="' + esc(adv) + '" target="_blank" rel="noopener noreferrer">Official advisory' +
+      (c.advisory_name ? ' (' + esc(c.advisory_name) + ')' : '') + ' ↗</a>' : '') +
+    '</section>';
+}
+
 function article(n) {
   const isRead = readIds.has(n.id);
   return '<article class="article' + (isRead ? ' is-read' : '') + '">' +
@@ -92,7 +130,7 @@ function article(n) {
     '<span class="read-badge">' + (isRead ? '✓ ဖတ်ပြီး' : '● မဖတ်ရသေး') + '</span></div>' +
     imageFigure(n) +
     '<h3><button data-read="' + esc(n.id) + '">' + esc(n.title) + '</button></h3>' +
-    '<p class="summary">' + esc(n.summary) + '</p>' + sourceLine(n) + tagChips(n) +
+    '<p class="summary">' + esc(n.summary) + '</p>' + cveCard(n) + sourceLine(n) + tagChips(n) +
     '<div class="article-footer"><button class="read-link" data-read="' + esc(n.id) + '">ဆက်လက်ဖတ်ရှုရန်</button>' + sourceLink(n) +
     '<div class="article-actions"><button data-save="' + esc(n.id) + '" class="' + (bookmarks.has(n.id) ? 'saved' : '') + '" title="Bookmark" aria-label="' + (bookmarks.has(n.id) ? 'Remove bookmark' : 'Save article') + '" aria-pressed="' + bookmarks.has(n.id) + '">' + (bookmarks.has(n.id) ? '★' : '☆') + '</button>' +
     '<span class="share-row"><button data-sharefb="' + esc(n.id) + '" title="Facebook မှာ share" aria-label="Share on Facebook">f</button><button data-sharetg="' + esc(n.id) + '" title="Telegram မှာ share" aria-label="Share on Telegram">➤</button><button data-share="' + esc(n.id) + '" title="Link ကူးရန် / Share" aria-label="Copy link or share">↗</button></span>' +
@@ -292,7 +330,8 @@ function matchesSearch(n) {
   if (adv.from && (n.date || '') < adv.from) return false;
   if (adv.to && (n.date || '') > adv.to) return false;
   if (!query) return true;
-  const hay = (n.title + ' ' + n.summary + ' ' + getCat(n.cat).label + ' ' + sourceName(n) + ' ' +
+  const cveText = n.cve ? [n.cve.id, n.cve.severity, n.cve.affected, n.cve.fixed].filter(Boolean).join(' ') : '';
+  const hay = (n.title + ' ' + n.summary + ' ' + getCat(n.cat).label + ' ' + sourceName(n) + ' ' + cveText + ' ' +
     (Array.isArray(n.tags) ? n.tags.join(' ') : '')).normalize().toLowerCase();
   return hay.includes(query.normalize().toLowerCase());
 }
@@ -479,7 +518,7 @@ function openArticle(id) {
   $('readerBody').innerHTML = '<div class="reader-body">' +
     '<div class="article-meta">' + tag(n) + '<span>' + displayDate(n) + ' · ' + n.mins + ' မိနစ်</span></div>' +
     '<h2>' + esc(n.title) + '</h2>' + imageFigure(n, 'reader-img', true) +
-    '<p>' + esc(n.summary) + '</p>' + tagChips(n) +
+    '<p>' + esc(n.summary) + '</p>' + cveCard(n) + tagChips(n) +
     '<div class="reader-note">မူရင်းသတင်း — ' + sourceLink(n) + sourceLine(n) + '</div>' +
     '<div class="tts-row"><button class="tts-btn" data-tts="' + esc(id) + '" aria-pressed="false">▶ အသံဖြင့် ဖတ်ရန်</button>' +
     '<span class="tts-note" id="ttsNote"></span></div>' +
