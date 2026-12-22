@@ -4,7 +4,7 @@
 Why a script: the GitHub snapshot-push connector only carries UTF-8 files,
 so PNG icons cannot be pushed through it directly. This script is the
 source of truth for the icons; .github/workflows/generate-icons.yml runs
-it on GitHub and commits icons/*.png when they are missing. Locally:
+it on GitHub and commits the root *.png icons when they are missing. Locally:
     pip install pillow && python3 tools/generate_icons.py
 Design: dark navy rounded square (UI hero #142a46), white newspaper,
 blue masthead (#2557cc) with "DMS", orange dot (#f4a954, logo accent).
@@ -14,7 +14,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-OUT = os.path.join(ROOT, "icons")
+OUT = ROOT  # icons live at repo root (uploaded to main root 2026-12-22)
 NAVY = (20, 42, 70)
 BLUE = (37, 87, 204)
 ORANGE = (244, 169, 84)

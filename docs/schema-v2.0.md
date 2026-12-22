@@ -7,19 +7,18 @@ as `sw.js`) so nothing hard-codes the subpath.
 ## Files
 - `manifest.webmanifest` — name/short_name "DMS News MM", standalone,
   theme `#142a46` (UI hero), background `#f3f5f8` (UI bg), icons
-  192 + 512 + maskable 512 PNG (`icons/`) + `assets/icon.svg` fallback.
+  192 + 512 + maskable 512 PNG at repo root (`icon-192.png`,
+  `icon-512.png`, `icon-maskable-512.png`) + `assets/icon.svg` fallback.
 - `sw.js` — service worker at site root (scope = site root).
 - `tools/generate_icons.py` — PNG icons are binary and the Muse GitHub
-  snapshot push is UTF-8 only, and the GitHub App cannot push
-  `.github/workflows/*` (403, no workflows permission), so `icons/*.png`
-  could not be pushed from Muse. **Manual step before merge:** either
-  upload the four generated PNGs to `icons/` on this branch via the
-  GitHub web UI, or add `.github/workflows/generate-icons.yml` via the
-  web UI (content prepared alongside the preview) and let Actions
-  generate + commit them. Until then the manifest PNG icons 404, the
-  service worker still installs (per-file precache), and Chromium may
-  withhold the install prompt; the SVG icon is the interim fallback.
-  The daily cron never triggers icon generation.
+  snapshot push is UTF-8 only, so the four PNGs were uploaded manually
+  via the GitHub web UI. They landed at **repo root on main**
+  (2026-12-22, commit 21a8599: `icon-192.png`, `icon-512.png`,
+  `icon-maskable-512.png`, `apple-touch-icon.png`), so manifest, SW
+  precache, `index.html` apple-touch-icon and the notification icon
+  all point at the root filenames — no `icons/` folder. Regenerating
+  with the script writes to repo root. The daily cron never triggers
+  icon generation.
 - `index.html` — manifest link, `theme-color`, apple-touch-icon,
   `apple-mobile-web-app-capable`, install/notification panel markup.
 - `assets/app.js` — SW registration, install prompt, iOS guidance,

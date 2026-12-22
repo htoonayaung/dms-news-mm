@@ -877,7 +877,7 @@ async function checkNewEdition() {
       try {
         new Notification('DMS News MM — edition အသစ် ရောက်ပါပြီ', {
           body: ed + ' edition ကို ဖတ်ရန် app ကို refresh လုပ်ပါ။',
-          icon: 'icons/icon-192.png', tag: 'dms-edition-' + ed
+          icon: 'icon-192.png', tag: 'dms-edition-' + ed
         });
       } catch { }
       toast('📰 ' + ed + ' edition အသစ် ရောက်ပါပြီ — refresh လုပ်ပါ');

@@ -16,10 +16,10 @@ const SHELL = [
   'assets/app.js',
   'assets/icon.svg',
   'manifest.webmanifest',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png'
+  'icon-192.png',
+  'icon-512.png',
+  'icon-maskable-512.png',
+  'apple-touch-icon.png'
 ];
 
 /* Current edition data is precached too: on the very first visit the
