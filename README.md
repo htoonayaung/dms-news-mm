@@ -1,10 +1,10 @@
 # နေ့စဉ်သတင်း (Daily News MM)
 
-မြန်မာ၊ နိုင်ငံတကာ၊ နည်းပညာ၊ ကွန်ပျူတာ၊ AI သတင်းများကို မြန်မာလို အကျဉ်းချုပ်ဖြင့် နေ့တိုင်း မနက် update လုပ်ပေးသော website ဖြစ်သည်။
+မြန်မာ၊ နိုင်ငံတကာ၊ နည်းပညာ၊ ကွန်ပျူတာ၊ AI၊ Network & Telecom၊ Cybersecurity & CVE၊ Linux & Cloud၊ AI & Automation သတင်းများကို မြန်မာလို အကျဉ်းချုပ်ဖြင့် နေ့တိုင်း မနက် update လုပ်ပေးသော website ဖြစ်သည်။
 
-Burmese daily news summary — Myanmar, world, tech, computer and AI news, updated every morning. Previous editions are in `archive/`.
+Burmese daily news summary — Myanmar, world, tech, computer, AI, Network & Telecom, Cybersecurity & CVE, Linux & Cloud and AI & Automation news, updated every morning. Previous editions are in `archive/`.
 
-## Structure (UI v1.2)
+## Structure (UI v1.3)
 
 - `index.html`, `assets/styles.css`, `assets/app.js` — UI design (do not regenerate daily)
 - `data/latest.json` — today's news data
@@ -33,3 +33,15 @@ fields: edition-level `executive_summary [{id, summary}]` and per-article
 guessed), `tags[]`. Full rules: `docs/schema-v1.2.md`. Trending and the
 weekly digest are computed client-side from the edition/archive JSONs —
 no extra data files for the daily cron to maintain.
+
+## Categories + CVE schema (V1.3)
+
+New categories: `network` (Network & Telecom), `security`
+(Cybersecurity & CVE Alerts), `linux` (Linux & Cloud Infrastructure),
+`automation` (AI & Automation). CVE stories may carry a structured
+optional `cve {id, severity, cvss, affected, fixed, advisory_url,
+advisory_name, exploited}` object rendered as a severity-coloured card;
+unknown fields are omitted, never invented, and `advisory_url` must be
+the verified official advisory. Old editions without the new categories
+keep rendering. Full rules + brief-markdown `CVE:` line format:
+`docs/schema-v1.3.md`.
