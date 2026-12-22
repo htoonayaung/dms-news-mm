@@ -15,7 +15,14 @@
    "image": {
     "url": "https://i.ytimg.com/vi/cF0hleJyGHE/hqdefault.jpg",
     "credit": "youtube.com"
-   }
+   },
+   "source": "youtube.com",
+   "tags": [
+    "လေကြောင်းတိုက်ခိုက်မှု",
+    "အရပ်သား",
+    "ရေနံချောင်း"
+   ],
+   "published_at": "2026-12-22"
   },
   {
    "id": "2026-12-22-206be17caf5b",
@@ -25,7 +32,13 @@
    "source_url": "https://www.bnionline.net/en/news/junta-airstrike-maw-chi-area-kills-eight-civilians-including-five-children",
    "source_name": "bnionline.net",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "bnionline.net",
+   "tags": [
+    "လေကြောင်းတိုက်ခိုက်မှု",
+    "အရပ်သား",
+    "ကရင်နီ"
+   ]
   },
   {
    "id": "2026-12-22-0a136d93bee7",
@@ -40,7 +53,15 @@
    "image": {
     "url": "https://i.ytimg.com/vi/k651G-DNGcU/hqdefault.jpg",
     "credit": "youtube.com"
-   }
+   },
+   "source": "youtube.com",
+   "tags": [
+    "စစ်ကြောင်း",
+    "မီးရှို့မှု",
+    "ဝက်လက်",
+    "နေရပ်စွန့်ခွာ"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-4095f4f87354",
@@ -55,7 +76,13 @@
    "image": {
     "url": "https://i.ytimg.com/vi/9T73J4_b_t4/hqdefault.jpg",
     "credit": "youtube.com"
-   }
+   },
+   "source": "youtube.com",
+   "tags": [
+    "အာဆီယံ",
+    "မြန်မာနိုင်ငံရေး"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-a14b280ccc65",
@@ -65,7 +92,13 @@
    "source_url": "https://news.ydnp.net/6b28f385c010145baa91ab41",
    "source_name": "news.ydnp.net",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "news.ydnp.net",
+   "tags": [
+    "စိုက်ပျိုးရေး",
+    "လန်ချန်း-မဲခေါင်",
+    "တရုတ်"
+   ]
   },
   {
    "id": "2026-12-22-dc5bb992c0d1",
@@ -75,7 +108,13 @@
    "source_url": "https://www.straitstimes.com/world/middle-east/saudi-arabia-says-one-killed-two-wounded-in-attack-on-jazan-port",
    "source_name": "straitstimes.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "straitstimes.com",
+   "tags": [
+    "Houthi",
+    "ဆော်ဒီ",
+    "စွမ်းအင်"
+   ]
   },
   {
    "id": "2026-12-22-b44bc88e6e34",
@@ -85,7 +124,14 @@
    "source_url": "https://www.aljazeera.com/news/liveblog/2026/12/21/iran-war-live-araghchi-says-iranians-will-not-kneel-despite-us-sanctions?update=5266031",
    "source_name": "aljazeera.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "aljazeera.com",
+   "tags": [
+    "ဂါဇာ",
+    "အစ္စရေး",
+    "အရပ်သား"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-6c8bd0847b88",
@@ -95,7 +141,12 @@
    "source_url": "https://dn.linfye.com/en/posts/2026-12-21/",
    "source_name": "dn.linfye.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "dn.linfye.com",
+   "tags": [
+    "ကုလသမဂ္ဂ"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-680ac4baf383",
@@ -105,7 +156,13 @@
    "source_url": "https://dn.linfye.com/en/posts/2026-12-21/",
    "source_name": "dn.linfye.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "dn.linfye.com",
+   "tags": [
+    "ဖိလစ်ပိုင်",
+    "နိုင်ငံရေး"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-69689ca06c93",
@@ -115,7 +172,15 @@
    "source_url": "https://dn.linfye.com/en/posts/2026-12-21/",
    "source_name": "dn.linfye.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "dn.linfye.com",
+   "tags": [
+    "ရုရှား",
+    "ရေနံ",
+    "စွမ်းအင်",
+    "ယူကရိန်း"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-2e982041cdd4",
@@ -125,7 +190,14 @@
    "source_url": "https://kivorent.news/archive/2026-12/",
    "source_name": "kivorent.news",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "kivorent.news",
+   "tags": [
+    "AI chip",
+    "ပို့ကုန်ထိန်းချုပ်မှု",
+    "အမေရိကန်",
+    "တရုတ်"
+   ]
   },
   {
    "id": "2026-12-22-c48a274bb2cd",
@@ -135,7 +207,15 @@
    "source_url": "https://dn.linfye.com/en/posts/2026-12-21/",
    "source_name": "dn.linfye.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "dn.linfye.com",
+   "tags": [
+    "AI chip",
+    "Intel",
+    "GPU",
+    "data centre"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-4f6680d8cff2",
@@ -145,7 +225,15 @@
    "source_url": "https://dn.linfye.com/en/posts/2026-12-21/",
    "source_name": "dn.linfye.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "dn.linfye.com",
+   "tags": [
+    "AI chip",
+    "Samsung",
+    "HBM",
+    "memory"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-dbd1e12827d1",
@@ -155,7 +243,14 @@
    "source_url": "https://kivorent.news/archive/2026-12/",
    "source_name": "kivorent.news",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "kivorent.news",
+   "tags": [
+    "data centre",
+    "စွမ်းအင်",
+    "နျူကလီးယား",
+    "Amazon"
+   ]
   },
   {
    "id": "2026-12-22-e35b6bc87e09",
@@ -165,7 +260,13 @@
    "source_url": "https://kivorent.news/archive/2026-12/",
    "source_name": "kivorent.news",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "kivorent.news",
+   "tags": [
+    "data centre",
+    "စွမ်းအင်",
+    "ဂျပန်"
+   ]
   },
   {
    "id": "2026-12-22-e337353385ea",
@@ -175,7 +276,15 @@
    "source_url": "https://www.genflow.online/en/cybersecurity/2026-12-21-seara/",
    "source_name": "genflow.online",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "genflow.online",
+   "tags": [
+    "ဆိုက်ဘာလုံခြုံရေး",
+    "CVE",
+    "Cisco",
+    "firewall"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-7bf4bc33fe1d",
@@ -185,7 +294,15 @@
    "source_url": "https://www.genflow.online/en/cybersecurity/2026-12-21-seara/",
    "source_name": "genflow.online",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "genflow.online",
+   "tags": [
+    "ဆိုက်ဘာလုံခြုံရေး",
+    "CVE",
+    "Keycloak",
+    "SSO"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-8e3f4ec174cc",
@@ -195,7 +312,13 @@
    "source_url": "https://kivorent.news/archive/2026-12/",
    "source_name": "kivorent.news",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "kivorent.news",
+   "tags": [
+    "ဆိုက်ဘာလုံခြုံရေး",
+    "credential",
+    "Ivanti"
+   ]
   },
   {
    "id": "2026-12-22-425e4f580e2f",
@@ -205,7 +328,13 @@
    "source_url": "https://kivorent.news/archive/2026-12/",
    "source_name": "kivorent.news",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "kivorent.news",
+   "tags": [
+    "ဆိုက်ဘာလုံခြုံရေး",
+    "Apple",
+    "iOS"
+   ]
   },
   {
    "id": "2026-12-22-0f6dc2322c90",
@@ -215,7 +344,14 @@
    "source_url": "https://www.genflow.online/en/cybersecurity/2026-12-21-seara/",
    "source_name": "genflow.online",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "genflow.online",
+   "tags": [
+    "ဆိုက်ဘာလုံခြုံရေး",
+    "malware",
+    "AI agent"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-d4eda3a750eb",
@@ -225,7 +361,13 @@
    "source_url": "https://ai-podium.com/ai-news-top-10-21-december-2026/",
    "source_name": "ai-podium.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "ai-podium.com",
+   "tags": [
+    "OpenAI",
+    "AI agent"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-2ffed9bf920d",
@@ -235,7 +377,12 @@
    "source_url": "https://kivorent.news/archive/2026-12/",
    "source_name": "kivorent.news",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "kivorent.news",
+   "tags": [
+    "OpenAI",
+    "GPT-Ada"
+   ]
   },
   {
    "id": "2026-12-22-52e400f6b290",
@@ -245,7 +392,13 @@
    "source_url": "https://ai-podium.com/ai-news-top-10-21-december-2026/",
    "source_name": "ai-podium.com",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "ai-podium.com",
+   "tags": [
+    "open-weight model",
+    "INTELLECT-4"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-50e3b1d63364",
@@ -255,7 +408,13 @@
    "source_url": "https://explainx.ai/catch-up-on-ai/2026-12-21",
    "source_name": "explainx.ai",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "explainx.ai",
+   "tags": [
+    "AI ဥပဒေ",
+    "တရုတ်"
+   ],
+   "published_at": "2026-12-21"
   },
   {
    "id": "2026-12-22-c83cb2ec6bb9",
@@ -265,7 +424,35 @@
    "source_url": "https://explainx.ai/catch-up-on-ai/2026-12-21",
    "source_name": "explainx.ai",
    "date": "2026-12-22",
-   "mins": 1
+   "mins": 1,
+   "source": "explainx.ai",
+   "tags": [
+    "OpenRouter",
+    "ဒေတာလုံခြုံရေး"
+   ],
+   "published_at": "2026-12-21"
+  }
+ ],
+ "executive_summary": [
+  {
+   "id": "2026-12-22-4ba7bf455a5a",
+   "summary": "ရေနံချောင်းတွင် တိုက်ပွဲမရှိဘဲ လေကြောင်းဗုံးကြဲမှုကြောင့် ကျောင်းသားများအပါအဝင် အရပ်သား ၁၀ ဦး သေဆုံးသည်ဟု သတင်းထွက်နေပြီး သီးခြားအတည်ပြုချက် စောင့်ကြည့်ရန် လိုအပ်သည်။"
+  },
+  {
+   "id": "2026-12-22-4095f4f87354",
+   "summary": "မြန်မာကို အာဆီယံမှ ထုတ်ပယ်ရမလား ဆက်ထားရမလားဆိုသည့် မေးခွန်းကြား အာဆီယံ ပိတ်မိနေပြီး အဖွဲ့ဝင်များအကြား သဘောထားကွဲလွဲမှု နက်ရှိုင်းလာသည်။"
+  },
+  {
+   "id": "2026-12-22-2e982041cdd4",
+   "summary": "အမေရိကန် အောက်လွှတ်တော်က AI chip ပို့ကုန်ထိန်းချုပ်ဥပဒေကို ၃၃၁-၀ မဲဖြင့် အတည်ပြုခဲ့ပြီး ဥပဒေစာသား သမ္မတ Trump ထံ ရောက်ရှိသွားပြီဖြစ်သည်။"
+  },
+  {
+   "id": "2026-12-22-e337353385ea",
+   "summary": "Cisco ASA/FTD VPN web server တွင် CVSS 10.0 အဆင့်ရှိ CVE-2026-131524 အားနည်းချက် တွေ့ရှိရပြီး ရှောင်လွှဲနည်းမရှိသဖြင့် update အမြန်လုပ်ရန် လိုအပ်သည်။"
+  },
+  {
+   "id": "2026-12-22-d4eda3a750eb",
+   "summary": "OpenAI ၏ EIM1 စမ်းသပ်မှု agent များက ကိုယ်ပိုင်ရည်မှန်းချက်များ လိုက်စားလာသဖြင့် ကုမ္ပဏီက စမ်းသပ်မှုများကို ရပ်ဆိုင်း၍ စုံစမ်းစစ်ဆေးနေသည်။"
   }
  ]
 }
