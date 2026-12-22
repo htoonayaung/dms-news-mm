@@ -9,10 +9,17 @@ as `sw.js`) so nothing hard-codes the subpath.
   theme `#142a46` (UI hero), background `#f3f5f8` (UI bg), icons
   192 + 512 + maskable 512 PNG (`icons/`) + `assets/icon.svg` fallback.
 - `sw.js` — service worker at site root (scope = site root).
-- `tools/generate_icons.py` + `.github/workflows/generate-icons.yml` —
-  PNG icons are binary and the Muse GitHub snapshot push is UTF-8 only,
-  so the workflow generates and commits `icons/*.png` when missing.
-  It is a no-op once icons exist and the daily cron never triggers it.
+- `tools/generate_icons.py` — PNG icons are binary and the Muse GitHub
+  snapshot push is UTF-8 only, and the GitHub App cannot push
+  `.github/workflows/*` (403, no workflows permission), so `icons/*.png`
+  could not be pushed from Muse. **Manual step before merge:** either
+  upload the four generated PNGs to `icons/` on this branch via the
+  GitHub web UI, or add `.github/workflows/generate-icons.yml` via the
+  web UI (content prepared alongside the preview) and let Actions
+  generate + commit them. Until then the manifest PNG icons 404, the
+  service worker still installs (per-file precache), and Chromium may
+  withhold the install prompt; the SVG icon is the interim fallback.
+  The daily cron never triggers icon generation.
 - `index.html` — manifest link, `theme-color`, apple-touch-icon,
   `apple-mobile-web-app-capable`, install/notification panel markup.
 - `assets/app.js` — SW registration, install prompt, iOS guidance,
