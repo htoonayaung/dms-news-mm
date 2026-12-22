@@ -456,7 +456,7 @@ function toggleTTS(id) {
   if (note) note.textContent = voice
     ? 'မြန်မာအသံ (' + voice.name + ') ဖြင့် ဖတ်နေသည်။'
     : 'မြန်မာအသံ မတွေ့ပါ — စက်၏ default အသံဖြင့် ဖတ်မည်၊ အသံထွက် မမှန်နိုင်ပါ။';
-  const chunks = (n.title + '။ ' + n.summary).split(/(?<=။)\s*/).map(s => s.trim()).filter(Boolean);
+  const chunks = (n.title + '။ ' + n.summary).match(/[^။]+။?/g).map(s => s.trim()).filter(Boolean); /* no lookbehind: older Safari */
   speakingId = id;
   document.querySelectorAll('button[data-tts]').forEach(b => { b.textContent = '■ ရပ်ရန်'; b.setAttribute('aria-pressed', 'true') });
   chunks.forEach((text, i) => {
@@ -607,6 +607,7 @@ async function loadInfoStrip() {
 }
 
 async function init() {
+  const fb = $('jsFallback'); if (fb) fb.hidden = true;
   setTheme(); setFont(); setFocus(focusMode);
   try {
     const [j, idx] = await Promise.all([

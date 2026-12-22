@@ -142,3 +142,13 @@ body.focus-mode .intel,body.focus-mode .adv-panel,body.focus-mode .read-filters,
   .trend-chip{flex:1 1 44%}
   .read-badge{font-size:.65rem}
 }
+
+/* Mobile tap fix 2026-12-22: article footer (read link + source + share
+   actions) could exceed phone width, expanding the layout viewport and
+   pushing the fixed bottom nav off-screen so taps missed. Wrap footer,
+   allow source link to shrink, and guard against horizontal overflow. */
+html,body{overflow-x:hidden}
+.article-footer{flex-wrap:wrap}
+.article-footer .source-link{min-width:0;overflow-wrap:anywhere}
+.article-actions{margin-left:auto;flex:none}
+.article,.article h3,.article .summary{min-width:0;overflow-wrap:break-word}
