@@ -12,7 +12,7 @@
 <div class="side-bottom"><div class="status-box"><span class="status-dot"></span><div><b>နေ့တိုင်း Update</b><small>မနက် ၇:၁၅ MMT</small></div></div><p>© 2026 DMS News MM</p></div>
 </aside>
 <div class="workspace">
-<header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="menu" aria-label="Open menu">☰</button><span class="edition-label">DMS / <b>Daily Briefing</b></span></div><div class="top-actions"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="သတင်း ရှာဖွေရန်..." aria-label="Search news"></label><button class="icon-btn" id="font" title="Change font size" aria-label="Change font size">A<span class="small">a</span></button><button class="icon-btn" id="theme" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">☾</button></div></header>
+<header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="menu" aria-label="Open menu">☰</button><span class="edition-label">DMS / <b>Daily Briefing</b></span></div><div class="top-actions"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="သတင်း ရှာဖွေရန်..." aria-label="Search news"></label><button class="icon-btn" id="font" title="Change font size" aria-label="Change font size">A<span class="small">a</span></button><button class="icon-btn" id="focusBtn" title="အာရုံစိုက်ဖတ်ရန် (Focus mode)" aria-label="Toggle focus reading mode" aria-pressed="false">◎</button><button class="icon-btn" id="theme" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">☾</button></div></header>
 <main>
 <div class="intro"><div><div class="eyebrow" id="editionDate"></div><h1 id="pageTitle">ယနေ့ မနက်ခင်းသတင်း</h1><p>မြန်မာနှင့် ကမ္ဘာ့သတင်းများကို တစ်နေရာတည်းမှာ ဖတ်ရှုပါ။</p></div><div class="issue"><span>◷</span><div><b>Morning Edition</b><small id="updatedAt">07:15 MMT</small></div></div></div>
 <div class="breaking" id="breaking" hidden></div><section class="info-strip" id="infoStrip" hidden></section><div class="preview-note" id="loadError" hidden></div>
@@ -20,13 +20,21 @@
 <div class="feature-grid"><article class="featured" id="featured"></article><section class="brief"><div class="section-top"><h2>အမြန်ဖတ်ရန်</h2><span class="subtle">QUICK BRIEF</span></div><div id="briefList"></div></section></div></div>
 <div class="section-top feed-title"><div><h2 id="feedTitle">နောက်ဆုံးရ သတင်းများ</h2><p id="resultCount"></p></div><div class="seg"><button id="cardMode" class="selected">▦ <span>Cards</span></button><button id="listMode">☰ <span>List</span></button></div></div>
 <div class="filters" id="filters"></div>
-<div class="archive-controls" id="archiveControls" hidden><label for="archiveDate">ရက်စွဲ ရွေးချယ်ရန်</label><select id="archiveDate"></select></div>
+<div class="archive-controls" id="archiveControls" hidden><div class="archive-picker"><label for="archiveDate">ရက်စွဲ ရွေးချယ်ရန်</label><select id="archiveDate"></select></div><div class="calendar" id="archiveCalendar" aria-label="Archive calendar"></div></div>
 <div class="feed" id="feed"></div>
 <footer> DMS News MM <span>·</span> နေ့တိုင်း မနက် ၇:၁၅ (မြန်မာစံတော်ချိန်) update လုပ်သည်။</footer>
 </main>
 </div>
 </div>
 <div class="backdrop" id="backdrop" hidden></div>
-<dialog id="reader"><div class="reader-top"><span class="eyebrow">DMS NEWS / ARTICLE</span><button class="icon-btn" id="closeReader" aria-label="Close article">✕</button></div><div id="readerBody"></div></dialog>
+<dialog id="reader"><div class="reader-top"><span class="eyebrow">DMS NEWS / ARTICLE</span><span class="reader-tools"><button class="icon-btn" id="focusReader" title="အာရုံစိုက်ဖတ်ရန် (Focus mode)" aria-label="Toggle focus reading mode" aria-pressed="false">◎</button><button class="icon-btn" id="closeReader" aria-label="Close article">✕</button></span></div><div id="readerBody"></div></dialog>
+<button id="focusExit" hidden>✕ အာရုံစိုက်မုဒ်မှ ထွက်ရန်</button>
+<nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+<button data-bnav="home" class="active"><span class="bnav-icon">⌂</span><span>ပင်မ</span></button>
+<button data-bnav="sections"><span class="bnav-icon">☰</span><span>ကဏ္ဍများ</span></button>
+<button data-bnav="search"><span class="bnav-icon">⌕</span><span>ရှာဖွေ</span></button>
+<button data-bnav="archive"><span class="bnav-icon">▦</span><span>မှတ်တမ်း</span></button>
+<button data-bnav="theme"><span class="bnav-icon" id="bnavThemeIcon">☾</span><span>အမှောင်</span></button>
+</nav>
 <div class="toast" id="toast" role="status" hidden></div>
 <script src="assets/app.js"></script></body></html>

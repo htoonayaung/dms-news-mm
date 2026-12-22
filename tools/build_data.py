@@ -45,6 +45,11 @@ for line in text.splitlines():
                 "source_name": urlparse(url).netloc.replace("www.", ""),
                 "date": date, "mins": 2,
             })
+    elif line.strip().startswith("![") and cur and articles and articles[-1]["cat"] == cur:
+        m = re.match(r"!\[(.*?)\]\((https?://[^)]+)\)", line.strip())
+        if m:  # featured story image: ![credit](image-url) — only verified-loadable URLs
+            articles[-1]["featured"] = True
+            articles[-1]["image"] = {"url": m.group(2).strip(), "credit": m.group(1).strip()}
     elif line.strip() and cur and articles and articles[-1]["cat"] == cur \
             and not line.startswith(("မှတ်ချက်", "#", "---")):
         articles[-1]["summary"] = (articles[-1]["summary"] + " " + line.strip()).strip()
