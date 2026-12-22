@@ -1,4 +1,4 @@
-/* DMS News MM — service worker (V2.0 PWA).
+/* DMS News MM — service worker (V2.0 PWA + market tab shell v2.1.0).
    App shell: cache-first, versioned. Bump VERSION whenever index.html,
    assets/app.js, assets/styles.css, manifest or icons change, or readers
    keep the old shell. Daily data-only cron pushes need NO version bump:
@@ -6,7 +6,7 @@
    last edition shows instantly/offline and refreshes in the background.
    Cached data is never presented as new: app.js still runs its edition
    date + health/delayed-banner logic on whatever edition it loaded. */
-const VERSION = 'v2.0.0';
+const VERSION = 'v2.1.0';
 const SHELL_CACHE = 'dms-shell-' + VERSION;
 const DATA_CACHE = 'dms-data-v1';
 const SHELL = [

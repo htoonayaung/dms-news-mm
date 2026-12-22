@@ -1,4 +1,7 @@
-/* DMS News MM — UI logic (V2.0 PWA: install/offline/notifications;
+/* DMS News MM — UI logic (Market tab: gold/USD/fuel prices live only in
+   the dedicated ဈေးနှုန်းများ view, lazy-loaded from data/market.json when
+   that tab is opened — never on the homepage/main view;
+   V2.0 PWA: install/offline/notifications;
    V1.4 Update Health Monitoring;
    V1.3 Network & Cybersecurity categories;
    V1.2 News Intelligence + Improved Search).
@@ -21,6 +24,7 @@ const categories = [
 
 let latest = [], archiveArticles = [], editions = [], editionDate = '', updatedAt = '';
 let breaking = null, executiveSummary = [], health = null;
+let market = null, marketState = 'idle'; /* idle | loading | ready | error */
 let allArchiveLoaded = false, allArchiveLoading = false;
 let recentArchiveLoaded = false, recentArchiveLoading = false;
 
@@ -414,7 +418,7 @@ function setFocus(on) {
 function syncBottomNav() {
   document.querySelectorAll('#bottomNav button[data-bnav]').forEach(b => {
     const k = b.dataset.bnav;
-    b.classList.toggle('active', k === 'home' ? view === 'all' && !isSearching() : k === 'archive' ? view === 'archive' : k === 'health' ? view === 'health' : false);
+    b.classList.toggle('active', k === 'home' ? view === 'all' && !isSearching() : k === 'archive' ? view === 'archive' : k === 'health' ? view === 'health' : k === 'market' ? view === 'market' && !isSearching() : false);
   });
 }
 
@@ -439,7 +443,7 @@ function render() {
   let base = searching ? allArticles()
     : view === 'saved' ? allArticles().filter(n => bookmarks.has(n.id))
     : view === 'archive' ? archiveArticles.filter(n => n.date === date)
-    : view === 'weekly' || view === 'health' ? []
+    : view === 'weekly' || view === 'health' || view === 'market' ? []
     : view === 'all' ? latest
     : latest.filter(n => n.cat === view);
   const matches = base.filter(n => matchesSearch(n) && matchesReadFilter(n));
@@ -449,6 +453,11 @@ function render() {
   if (view === 'archive' && !searching) renderCalendar();
   const healthEl = $('healthSection');
   if (healthEl) { healthEl.hidden = view !== 'health' || searching; if (!healthEl.hidden) renderHealth(); }
+  const marketEl = $('marketSection');
+  if (marketEl) {
+    marketEl.hidden = view !== 'market' || searching;
+    if (!marketEl.hidden) { renderMarket(); if (marketState === 'idle') loadMarket(); }
+  }
   const weeklyEl = $('weeklySection');
   if (weeklyEl) {
     weeklyEl.hidden = view !== 'weekly' || searching;
@@ -457,27 +466,31 @@ function render() {
   syncBottomNav();
   $('pageTitle').textContent = searching ? 'ရှာဖွေမှု' : view === 'saved' ? 'သိမ်းထားသော သတင်းများ'
     : view === 'archive' ? 'ယခင်ရက်စွဲ သတင်းများ' : view === 'weekly' ? 'တစ်ပတ်တာ အနှစ်ချုပ်'
-    : view === 'health' ? 'Update အခြေအနေ'
+    : view === 'health' ? 'Update အခြေအနေ' : view === 'market' ? 'ဈေးနှုန်းများ'
     : view === 'all' ? 'ယနေ့ မနက်ခင်းသတင်း' : getCat(view).label;
   $('feedTitle').textContent = searching ? 'ရှာဖွေမှု ရလဒ်များ' : view === 'saved' ? 'သိမ်းထားသည်'
     : view === 'archive' ? 'ရက်စွဲအလိုက် သတင်းများ' : view === 'weekly' ? 'တစ်ပတ်တာ အနှစ်ချုပ်'
-    : view === 'health' ? 'Update အခြေအနေ'
+    : view === 'health' ? 'Update အခြေအနေ' : view === 'market' ? 'ဈေးနှုန်းများ'
     : view === 'all' ? 'နောက်ဆုံးရ သတင်းများ' : getCat(view).label;
-  $('resultCount').textContent = view === 'weekly' && !searching
+  $('resultCount').textContent = view === 'market' && !searching ? ''
+    : view === 'weekly' && !searching
     ? recentPool().length + ' ပုဒ် (၇ ရက်)' : matches.length + ' ပုဒ်';
-  $('filters').hidden = searching || ['archive', 'saved', 'weekly', 'health'].includes(view);
+  const ftr = $('feedTitleRow');
+  if (ftr) ftr.hidden = view === 'market' && !searching;
+  $('filters').hidden = searching || ['archive', 'saved', 'weekly', 'health', 'market'].includes(view);
   $('filters').innerHTML = [{ id: 'all', short: 'အားလုံး' }, ...categories].map(c =>
-    '<button class="filter ' + (c.id === view ? 'active' : '') + '" data-view="' + c.id + '">' + esc(c.short) + '</button>').join('');
+    '<button class="filter ' + (c.id === view ? 'active' : '') + '" data-view="' + c.id + '">' + esc(c.short) + '</button>').join('') +
+    '<button class="filter filter-market' + (view === 'market' ? ' active' : '') + '" data-view="market">◉ ဈေးနှုန်းများ</button>';
   const rf = $('readFilters');
   if (rf) {
-    rf.hidden = (view === 'weekly' || view === 'health') && !searching;
+    rf.hidden = (view === 'weekly' || view === 'health' || view === 'market') && !searching;
     const unread = latest.filter(n => !readIds.has(n.id)).length;
     rf.querySelectorAll('button[data-readfilter]').forEach(b => {
       b.classList.toggle('active', b.dataset.readfilter === readFilter);
       if (b.dataset.readfilter === 'unread') b.textContent = '● မဖတ်ရသေး (' + unread + ')';
     });
   }
-  $('feed').hidden = (view === 'weekly' || view === 'health') && !searching;
+  $('feed').hidden = (view === 'weekly' || view === 'health' || view === 'market') && !searching;
   $('feed').className = 'feed' + (mode === 'list' ? ' list' : '');
   $('cardMode').classList.toggle('selected', mode === 'card');
   $('listMode').classList.toggle('selected', mode === 'list');
@@ -636,7 +649,7 @@ function openArticle(id) {
 function showError(msg) { const e = $('loadError'); e.textContent = 'ⓘ ' + msg; e.hidden = false }
 
 document.addEventListener('click', async e => {
-  const b = e.target.closest('button[data-view],button[data-read],button[data-save],button[data-share],button[data-sharefb],button[data-sharetg],button[data-bnav],button[data-cal-date],button[data-cal-nav],button[data-tag],button[data-tts],button[data-readfilter]');
+  const b = e.target.closest('button[data-view],button[data-read],button[data-save],button[data-share],button[data-sharefb],button[data-sharetg],button[data-bnav],button[data-cal-date],button[data-cal-nav],button[data-tag],button[data-tts],button[data-readfilter],button[data-market-retry]');
   if (!b) return;
   if (b.dataset.calNav) {
     calCursor.m += +b.dataset.calNav;
@@ -655,11 +668,13 @@ document.addEventListener('click', async e => {
     return;
   }
   if (b.dataset.readfilter) { readFilter = b.dataset.readfilter; render(); return; }
+  if (b.dataset.marketRetry !== undefined && b.hasAttribute('data-market-retry')) { marketState = 'idle'; render(); return; }
   if (b.dataset.bnav) {
     const k = b.dataset.bnav;
     if (k === 'home') changeView('all');
     else if (k === 'archive') changeView('archive');
     else if (k === 'health') changeView('health');
+    else if (k === 'market') changeView('market');
     else if (k === 'sections') { $('sidebar').classList.add('open'); $('backdrop').hidden = false }
     else if (k === 'search') { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('search').focus(), 350) }
     else if (k === 'theme') { theme = theme === 'dark' ? 'light' : 'dark'; setTheme() }
@@ -730,17 +745,51 @@ function renderBreaking() {
     (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(b.title) + ' ↗</a>' : '<span>' + esc(b.title) + '</span>');
   el.hidden = false;
 }
-async function loadInfoStrip() {
-  const el = $('infoStrip'); const cards = [];
+/* ===== Market tab (ဈေးနှုန်းများ) =====
+   Gold / USD / fuel prices are NOT shown on the homepage/main view.
+   data/market.json is fetched lazily, only when this tab is first
+   opened (daily cron still writes the same file, unchanged). Values,
+   notes, source and date are rendered exactly as the data carries
+   them; a failed fetch shows an honest error, never invented prices. */
+function marketCard(label, item) {
+  if (!item || !item.value) return '';
+  return '<div class="market-card"><small>' + esc(label) + '</small><b>' + esc(item.value) +
+    '</b><span>' + esc(item.note || '') + '</span></div>';
+}
+function renderMarket() {
+  const el = $('marketSection'); if (!el) return;
+  const back = '<button class="market-back" data-view="all">← သတင်းများသို့ ပြန်သွားရန်</button>';
+  let body = '';
+  if (marketState === 'loading' || marketState === 'idle') {
+    body = '<p class="market-note">ဈေးနှုန်းများ ဖတ်နေသည်…</p>';
+  } else if (marketState === 'error' || !market) {
+    body = '<p class="market-note">ဈေးနှုန်း data ကို ဖတ်၍ မရပါ။ internet ပြန်ရချိန်မှာ ထပ်စမ်းကြည့်ပါ။</p>' +
+      '<button class="market-back" data-market-retry>↻ ထပ်စမ်းရန်</button>';
+  } else {
+    const m = market;
+    const money = marketCard('ရွှေ (၁ ကျပ်သား)', m.gold) +
+      marketCard('USD (အပြင်ဈေး)', m.usd_parallel) +
+      marketCard('USD (CBM)', m.usd_official);
+    const fuel = (m.fuel || []).map(f => marketCard(f.label || '', f)).join('');
+    body = (money ? '<h3 class="market-sub">ရွှေနှင့် ဒေါ်လာ</h3><div class="market-grid">' + money + '</div>' : '') +
+      (fuel ? '<h3 class="market-sub">လောင်စာဆီ</h3><div class="market-grid">' + fuel + '</div>' : '') +
+      (!money && !fuel ? '<p class="market-note">ဈေးနှုန်း data မရှိသေးပါ။</p>' : '') +
+      ((m.updated || m.source)
+        ? '<p class="market-src">' + (m.updated ? 'နောက်ဆုံး update: ' + esc(m.updated) : '') +
+          (m.updated && m.source ? ' · ' : '') + (m.source ? 'ရင်းမြစ်: ' + esc(m.source) : '') + '</p>'
+        : '');
+  }
+  el.innerHTML = '<div class="section-top"><h2>ဈေးနှုန်းများ</h2><span class="subtle">GOLD · USD · FUEL</span></div>' +
+    back + body + back;
+}
+async function loadMarket() {
+  if (marketState === 'loading' || marketState === 'ready') return;
+  marketState = 'loading'; renderMarket();
   try {
-    const m = await fetchJson('data/market.json');
-    if (m.gold) cards.push('<div class="info-card"><small>ရွှေ (၁ ကျပ်သား)</small><b>' + esc(m.gold.value) + '</b><span>' + esc(m.gold.note || '') + '</span></div>');
-    if (m.usd_parallel) cards.push('<div class="info-card"><small>USD (အပြင်ဈေး)</small><b>' + esc(m.usd_parallel.value) + '</b><span>' + esc(m.usd_parallel.note || '') + '</span></div>');
-    if (m.usd_official) cards.push('<div class="info-card"><small>USD (CBM)</small><b>' + esc(m.usd_official.value) + '</b><span>' + esc(m.usd_official.note || '') + '</span></div>');
-    (m.fuel || []).forEach(f => cards.push('<div class="info-card"><small>' + esc(f.label) + '</small><b>' + esc(f.value) + '</b><span>' + esc(f.note || '') + '</span></div>'));
-    if (m.updated || m.source) cards.push('<div class="info-src">' + esc(m.updated || '') + ' · ' + esc(m.source || '') + '</div>');
-  } catch { }
-  if (cards.length) { el.innerHTML = cards.join(''); el.hidden = false; }
+    market = await fetchJson('data/market.json');
+    marketState = 'ready';
+  } catch { market = null; marketState = 'error'; }
+  renderMarket();
 }
 
 
@@ -902,7 +951,7 @@ async function init() {
     editionDate = j.edition_date || '';
     updatedAt = j.updated_at || '';
     editions = idx.editions || [];
-    renderBreaking(); loadInfoStrip();
+    renderBreaking();
     $('editionDate').textContent = editionDate
       ? new Date(editionDate + 'T00:00:00+06:30').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Yangon' }).toUpperCase()
       : '';

@@ -12,15 +12,21 @@
 .breaking{display:flex;gap:10px;align-items:center;background:#b42318;color:#fff;border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:700}
 .breaking-label{background:#fff;color:#b42318;border-radius:6px;padding:2px 8px;font-size:.75rem;flex:none}
 .breaking a{color:#fff;text-decoration:underline}
-.info-strip{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
-.info-card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 14px;min-width:130px;box-shadow:var(--shadow)}
-.info-card small{display:block;color:var(--muted);font-size:.72rem;font-weight:700}
-.info-card b{display:block;font-size:1.05rem}
-.info-card span{display:block;color:var(--muted);font-size:.72rem}
-.info-src{flex-basis:100%;color:var(--muted);font-size:.7rem}
+/* Market tab (ဈေးနှုန်းများ): prices only inside this panel, never a
+   homepage strip. Cards reuse the old strip's look, grouped by section. */
+.market-sub{margin:18px 0 4px;font-size:1rem}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.market-card{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+.market-card small{display:block;color:var(--muted);font-size:.75rem;font-weight:700}
+.market-card b{display:block;font-size:1.15rem;overflow-wrap:anywhere}
+.market-card span{display:block;color:var(--muted);font-size:.75rem}
+.market-src{color:var(--muted);font-size:.78rem;margin-top:14px;overflow-wrap:anywhere}
+.market-note{color:var(--muted);font-size:.9rem;margin:14px 0}
+.market-back{color:var(--accent);font-weight:800;padding:10px 4px;min-height:44px;text-decoration:underline;text-align:left}
+.filter-market{font-weight:700}
 .share-row{display:inline-flex;gap:5px}
 .share-row button,.article-actions button{font-weight:800}
-@media(max-width:600px){.info-card{min-width:calc(50% - 5px);flex:1}.breaking{font-size:.85rem}}
+@media(max-width:600px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-card{padding:12px}.market-card b{font-size:1rem}.breaking{font-size:.85rem}}
 
 /* ===== V1.1 Reading Experience + Mobile UX ===== */
 /* Featured story images */
@@ -52,7 +58,7 @@
 .cal-day.selected:after{background:#fff}
 .cal-note{font-size:.72rem;color:var(--muted);margin-top:10px}
 /* Focus reading mode */
-body.focus-mode .sidebar,body.focus-mode .topbar,body.focus-mode .info-strip,body.focus-mode .breaking,body.focus-mode .bottom-nav,body.focus-mode .stats,body.focus-mode .filters,body.focus-mode .seg{display:none!important}
+body.focus-mode .sidebar,body.focus-mode .topbar,body.focus-mode .market-panel,body.focus-mode .breaking,body.focus-mode .bottom-nav,body.focus-mode .stats,body.focus-mode .filters,body.focus-mode .seg{display:none!important}
 body.focus-mode main{max-width:780px}
 body.focus-mode .article .summary{font-size:1.05rem;line-height:2.05}
 body.focus-mode .feed{grid-template-columns:1fr}
@@ -202,7 +208,9 @@ body.focus-mode .cve-card{font-size:1rem}
 .health-count b{font-size:1rem}
 .footer-health{color:var(--accent);font-weight:800;padding:8px 10px;text-decoration:underline}
 body.focus-mode .delayed-banner,body.focus-mode .health-indicator,body.focus-mode .health-panel{display:none!important}
-@media(max-width:820px){.bottom-nav{grid-template-columns:repeat(6,1fr)}.bottom-nav button{font-size:.68rem;padding:7px 1px}}
+/* 7 bottom-nav items (market tab added): smaller labels, no wrap, each
+   button min-width:0 so 390px phones keep the layout viewport at 390. */
+@media(max-width:820px){.bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr))}.bottom-nav button{font-size:.62rem;padding:7px 0;min-width:0}.bottom-nav button span{white-space:nowrap;max-width:100%}.bnav-icon{font-size:1.15rem}}
 @media(max-width:600px){.health-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.health-row>div{text-align:left}.delayed-banner{font-size:.88rem}}
 
 /* ===== V2.0 PWA install / notification panel ===== */
