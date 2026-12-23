@@ -1,5 +1,5 @@
 {
- "status": "ok",
+ "status": "delayed",
  "last_successful_update": "2026-12-22T07:15:00+06:30",
  "next_scheduled_update": "2026-12-23T07:15:00+06:30",
  "edition_date": "2026-12-22",
@@ -28,6 +28,6 @@
   "note": "archive/2026-12-22.json ရှိပြီး latest.json နှင့် တူညီသည်; archive-index တွင် ပါဝင်သည်",
   "path": "archive/2026-12-22.json"
  },
- "checked_at": "2026-12-22T19:19:14+06:30",
- "note": "Seeded 2026-12-22 (V1.4 preview): last_successful_update သည် latest.json ၏ updated_at (edition အချိန် 07:15) ဖြစ်သည် — Dec 22 data push ၏ အတိအကျ အချိန်ကို data တွင် မှတ်တမ်းမရှိသောကြောင့် push အချိန်ဟု မဆိုပါ။ စစ်ဆေးမှုရလဒ်များသည် ယနေ့ အမှန်တကယ် run ခဲ့သော စစ်ဆေးမှုများ ဖြစ်သည်။"
+ "checked_at": "2026-12-23T07:40:37+06:30",
+ "note": "2026-12-23 မနက် 07:00 brief (briefs/2026-12-23.md) 07:40 အထိ မရောက်သေးသောကြောင့် website edition အသစ် မတင်နိုင်သေးပါ။ Dec 22 edition ကိုသာ ဆက်ပြထားသည်။"
 }
