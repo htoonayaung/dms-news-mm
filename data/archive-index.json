@@ -1,6 +1,11 @@
 {
  "editions": [
   {
+   "date": "2026-12-24",
+   "path": "archive/2026-12-24.json",
+   "count": 59
+  },
+  {
    "date": "2026-12-23",
    "path": "archive/2026-12-23.json",
    "count": 45
