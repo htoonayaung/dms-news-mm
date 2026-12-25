@@ -795,6 +795,28 @@ function openArticle(id) {
 }
 function showError(msg) { const e = $('loadError'); e.textContent = 'ⓘ ' + msg; e.hidden = false }
 
+/* Share chain: native sheet -> clipboard -> legacy copy. A rejected
+   navigator.share (NotAllowedError in iOS modal/PWA/webview contexts)
+   must fall through to copy, never swallow silently; only a user
+   cancel (AbortError) stays quiet. */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true } catch { }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch { return false }
+}
+async function shareArticle(n, href) {
+  const data = { title: n.title, url: href };
+  if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+    try { await navigator.share(data); return }
+    catch (err) { if (err && err.name === 'AbortError') return }
+  }
+  toast(await copyText(n.title + '\n' + href) ? 'Link ကူးပြီးပြီ' : 'Link ကူးမရပါ');
+}
+
 document.addEventListener('click', async e => {
   const b = e.target.closest('button[data-view],button[data-read],button[data-save],button[data-share],button[data-sharefb],button[data-sharetg],button[data-bnav],button[data-cal-date],button[data-cal-nav],button[data-tag],button[data-tts],button[data-readfilter],button[data-market-retry]');
   if (!b) return;
@@ -843,13 +865,13 @@ document.addEventListener('click', async e => {
     const n = getNews(shareId); if (!n) return;
     const url = new URL(location.href); url.hash = 'article=' + n.id;
     const u = encodeURIComponent(url.href), t = encodeURIComponent(n.title);
-    if (b.dataset.sharefb) { window.open('https://www.facebook.com/sharer/sharer.php?u=' + u, '_blank', 'noopener'); return; }
-    if (b.dataset.sharetg) { window.open('https://t.me/share/url?url=' + u + '&text=' + t, '_blank', 'noopener'); return; }
-    if (navigator.share) { try { await navigator.share({ title: n.title, text: n.title, url: url.href }) } catch { } }
-    else {
-      try { await navigator.clipboard.writeText(n.title + '\n' + url.href); toast('လင့်ခ် ကူးပြီး') }
-      catch { toast('လင့်ခ် ကူးယူ၍ မရပါ') }
-    }
+    /* window.open can silently return null in iOS standalone PWA /
+       in-app webviews; fall back to same-tab navigation so the tap
+       always does something. */
+    const openShare = href => { if (!window.open(href, '_blank', 'noopener')) location.href = href };
+    if (b.dataset.sharefb) { openShare('https://www.facebook.com/sharer/sharer.php?u=' + u); return; }
+    if (b.dataset.sharetg) { openShare('https://t.me/share/url?url=' + u + '&text=' + t); return; }
+    await shareArticle(n, url.href);
   }
 });
 

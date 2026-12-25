@@ -10,7 +10,7 @@
    day does not silently show yesterday's edition. Cached data is
    never presented as new: app.js runs its edition-date + delayed
    banner logic on whatever edition it loaded. */
-const VERSION = 'v2.2.1';
+const VERSION = 'v2.2.2';
 const SHELL_CACHE = 'dms-shell-' + VERSION;
 const DATA_CACHE = 'dms-data-v2';
 const SHELL = [
