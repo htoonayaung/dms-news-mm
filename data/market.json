@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "source": "Myanmar Knowledge Hub / CBM / Global New Light of Myanmar",
  "gold": {
   "value": "၁၀,၇၃၀,၀၀၀ ကျပ်",
-  "note": "၁၆ ပဲရည် အဟောင်း ရောင်းဈေး (Dec 23 မွန်းလွဲ၊ ဝယ်ဈေး ၁၀,၆၃၀,၀၀၀; Dec 24 ဈေး မတွေ့သေး)"
+  "note": "၁၆ ပဲရည် အဟောင်း ရောင်းဈေး (Dec 23 မွန်းလွဲ နောက်ဆုံးရ၊ ဝယ်ဈေး ၁၀,၆၃၀,၀၀၀; Dec 24 နံနက်အထိ ဤဈေးအတိုင်း၊ Dec 25 ဈေး မတွေ့သေး)"
  },
  "usd_parallel": {
   "value": "၅,၆၀၀ ကျပ်",
-  "note": "အပြင်ဈေး ရောင်းဈေး (Dec 23 မွန်းလွဲ၊ ဝယ်ဈေး ၅,၅၀၀)"
+  "note": "အပြင်ဈေး ရောင်းဈေး (Dec 24 နံနက်၊ ဝယ်ဈေး ၅,၅၀၀; Dec 25 ဈေး မတွေ့သေး)"
  },
  "usd_official": {
   "value": "၂,၁၀၀ ကျပ်",
-  "note": "CBM reference rate (Dec 23)"
+  "note": "CBM reference rate (Dec 24)"
  },
  "fuel": [
   {"label": "ဓာတ်ဆီ 92 (၁ လီတာ)", "value": "၃,၃၁၀ ကျပ်", "note": "ရန်ကုန် ရည်ညွှန်းဈေး (Dec 24 အထိ အပတ်စဉ်၊ GNLM Dec 23)"},
