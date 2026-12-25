@@ -225,3 +225,17 @@ body.focus-mode .delayed-banner,body.focus-mode .health-indicator,body.focus-mod
 .pwa-dismiss{color:var(--muted);font-size:1rem;min-width:38px;min-height:38px;border-radius:9px}
 body.focus-mode .pwa-panel{display:none!important}
 @media(max-width:600px){.pwa-actions{margin-left:0}.pwa-btn{flex:1 1 auto}}
+
+/* ===== Audit fix 2026-12-25 ===== */
+/* Hero without a featured image: intentional text-only panel */
+.featured.no-img{min-height:305px}
+.hero-noimg{display:flex;align-items:center;gap:14px;border:1px solid #ffffff2e;background:#ffffff14;border-radius:12px;padding:16px 18px;margin:0 0 20px;position:relative;z-index:1}
+.hero-noimg-icon{font-size:2rem;line-height:1;background:#ffffff1f;border-radius:10px;width:52px;height:52px;display:grid;place-items:center;flex:none}
+.hero-noimg-meta{color:#dbe6f5;font-weight:800;font-size:.9rem;overflow-wrap:anywhere}
+.featured.no-img h2{font-size:clamp(1.4rem,2.6vw,2.1rem)}
+/* Market stale-date warning / prominent data date */
+.market-stale{background:#b42318;color:#fff;border-radius:10px;padding:12px 15px;font-weight:700;line-height:1.7;margin:14px 0 4px;overflow-wrap:anywhere}
+.market-date{background:var(--sub);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 15px;font-size:.9rem;line-height:1.7;margin:14px 0 4px;overflow-wrap:anywhere}
+/* Pre-generated audio + exec listen button */
+.story-audio{display:block;width:100%;margin-top:14px}
+.tts-btn-small{padding:7px 14px;font-size:.82rem;margin-top:10px}

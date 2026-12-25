@@ -1,14 +1,18 @@
-/* DMS News MM — service worker (V2.0 PWA + market tab shell v2.1.0).
-   App shell: cache-first, versioned. Bump VERSION whenever index.html,
-   assets/app.js, assets/styles.css, manifest or icons change, or readers
-   keep the old shell. Daily data-only cron pushes need NO version bump:
-   data/*.json + archive/*.json use stale-while-revalidate below, so the
-   last edition shows instantly/offline and refreshes in the background.
-   Cached data is never presented as new: app.js still runs its edition
-   date + health/delayed-banner logic on whatever edition it loaded. */
-const VERSION = 'v2.1.0';
+/* DMS News MM — service worker (V2.0 PWA + audit fix 2026-12-25).
+   App shell: versioned cache; navigations are network-first so a new
+   shell is picked up on the next online open, cache is the offline
+   fallback. Bump VERSION whenever index.html, assets/app.js,
+   assets/styles.css, manifest or icons change; app.js toasts
+   "update ရပြီ" when a new worker takes over. Daily data-only cron
+   pushes need NO version bump: data/*.json + archive/*.json are
+   network-first below (short timeout, then cached copy while the
+   network copy still updates the cache), so the first open of the
+   day does not silently show yesterday's edition. Cached data is
+   never presented as new: app.js runs its edition-date + delayed
+   banner logic on whatever edition it loaded. */
+const VERSION = 'v2.2.1';
 const SHELL_CACHE = 'dms-shell-' + VERSION;
-const DATA_CACHE = 'dms-data-v1';
+const DATA_CACHE = 'dms-data-v2';
 const SHELL = [
   './',
   'index.html',
@@ -39,7 +43,7 @@ self.addEventListener('install', event => {
     caches.open(SHELL_CACHE)
       .then(cache => Promise.allSettled(SHELL.map(u => cache.add(u)))),
     caches.open(DATA_CACHE)
-      .then(cache => Promise.allSettled(DATA_PRECACHE.map(u => cache.add(u))))
+      .then(cache => Promise.allSettled(DATA_PRECACHE.map(u => cache.add(new Request(u, { cache: 'reload' })))))
   ]).then(() => self.skipWaiting()));
 });
 
@@ -68,9 +72,12 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return; /* images etc: network */
 
   if (isData(url)) {
-    /* Edition data: stale-while-revalidate. A ?fresh= request (the
-       new-edition check in app.js) goes network-first so a just-published
-       edition is detected, falling back to cache when offline. */
+    /* Edition data: network-first. Online first open gets today's
+       edition, not yesterday's cache. If the network is slower than
+       4s and a cached copy exists, serve the cache (edition date /
+       delayed banner in app.js still label it honestly) while the
+       network response updates the cache for the next open. Offline:
+       cached copy. ?fresh= (new-edition check) always waits. */
     const fresh = url.searchParams.has('fresh');
     const cacheKey = url.origin + url.pathname;
     event.respondWith(
@@ -80,23 +87,31 @@ self.addEventListener('fetch', event => {
           if (res && res.ok) cache.put(cacheKey, res.clone());
           return res;
         });
-        if (fresh) {
+        event.waitUntil(network.catch(() => {}));
+        if (!cached || fresh) {
           try { return await network; }
           catch (e) { if (cached) return cached; throw e; }
         }
-        event.waitUntil(network.catch(() => {}));
-        if (cached) return cached;
-        return network;
+        const timeout = new Promise(resolve => setTimeout(() => resolve(cached), 4000));
+        try { return await Promise.race([network, timeout]); }
+        catch (e) { return cached; }
       })
     );
     return;
   }
 
   if (req.mode === 'navigate') {
-    /* Offline fallback: cached shell. Online, cache-first shell keeps the
-       installed app instant; shell updates arrive via VERSION bump. */
+    /* Network-first shell: online opens pick up UI updates right away
+       (app.js toasts "update ရပြီ" on SW takeover); offline, the
+       cached shell still opens the installed app. */
     event.respondWith(
-      caches.match('index.html').then(cached => cached || fetch(req))
+      fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(SHELL_CACHE).then(c => c.put('index.html', copy));
+        }
+        return res;
+      }).catch(() => caches.match('index.html'))
     );
     return;
   }
