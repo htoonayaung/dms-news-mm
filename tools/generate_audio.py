@@ -149,7 +149,7 @@ def main():
                         item["audio_url"], item["audio_text_sha"] = by_id[item["id"]]
         p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n",
                      encoding="utf-8")
-        print(f"updated {p.relative_to(SITE)}")
+        print(f"updated {p}")
     return 0
 
 
