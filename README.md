@@ -65,11 +65,33 @@ rules: `docs/schema-v1.4.md`.
 ## PWA (V2.0)
 
 Installable app (`manifest.webmanifest`, standalone, relative start/scope
-for the GitHub Pages subpath), service worker (`sw.js`: cache-first
-versioned shell + stale-while-revalidate edition data, offline last
+for the GitHub Pages subpath), service worker (`sw.js`: versioned shell +
+network-first edition data with cache fallback, offline last
 edition with real edition date / delayed banner), install button only
 when the browser offers it (iOS: Share → Add to Home Screen guidance),
-and explicit opt-in **local** notifications when a new edition is
-detected while the app is open/reopened — no push server, nothing
-arrives while the app is fully closed. Daily cron stays data-only.
+and explicit opt-in **local-only** notifications, checked only
+while the app is open/reopened — no push server, no push arrives
+while the app is closed. Daily cron stays data-only.
 Full notes: `docs/schema-v2.0.md`.
+
+## Audit fix (2026-12-25)
+
+- **Audio/TTS:** a story or `executive_summary` entry may carry an
+  optional `audio_url` (https:// or same-site relative path, e.g.
+  `audio/2026-12-25-<id>.mp3`); when present the listen button plays
+  that file via `<audio>` instead of `speechSynthesis`. Absent field =
+  previous behaviour. iOS has no Burmese `speechSynthesis` voice, so
+  without `audio_url` the UI says "ဤစက်မှာ မြန်မာအသံ မရှိပါ" on
+  such devices instead of reading Burmese with a default voice.
+- **Trending** excludes generic umbrella tags (မြန်မာ,
+  ဆိုက်ဘာလုံခြုံရေး, CVE, category names, ...) via `GENERIC_TAGS`
+  in `assets/app.js` so specific topics surface.
+- **Market tab** shows the data date prominently and a red stale
+  warning when `data/market.json` `updated` is not today (Yangon).
+- **Service worker** data is network-first (cache fallback offline /
+  after a short timeout), `VERSION` bumped, and the page toasts
+  "update ရပြီ" when a new SW takes over.
+- **Share links** `#article=<id>` resolve against archive editions
+  too, with a clear not-found message.
+- **Hero** without a verified featured image renders an intentional
+  text-only panel (category + edition date), never an empty slot.

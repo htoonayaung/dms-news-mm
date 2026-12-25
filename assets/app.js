@@ -65,7 +65,7 @@ function setTheme() {
   persist('dms-news-theme', theme);
 }
 function setFont() { document.documentElement.style.setProperty('--size', fontSize + 'px'); persist('dms-news-font', fontSize) }
-function toast(msg) { $('toast').textContent = msg; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 2300) }
+function toast(msg, ms) { $('toast').textContent = msg; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, ms || 2300) }
 function displayDate(n) { return (n.date || '').split('-').reverse().join('/') }
 function fmtDate(ds) { return ds ? ds.slice(0, 10).split('-').reverse().join('/') : '' }
 function tag(n) { const c = getCat(n.cat); return '<span class="tag" ' + catStyle(c) + '>' + esc(c.label) + '</span>' }
@@ -81,14 +81,14 @@ function sourceLine(n) {
   const name = sourceName(n);
   if (!name && !n.published_at) return '';
   const when = n.published_at
-    ? 'ထုတ်ပြန်/ရင်းမြစ်ရက် ' + fmtDate(n.published_at) + (n.published_at.length > 10 ? ' ' + n.published_at.slice(11, 16) : '')
+    ? fmtDate(n.published_at) + (n.published_at.length > 10 ? ' ' + n.published_at.slice(11, 16) : '')
     : 'Edition ' + displayDate(n);
-  return '<div class="source-line">ရင်းမြစ်: ' + esc(name || '—') + ' · ' + esc(when) + '</div>';
+  return '<div class="source-line">' + esc(name || '—') + ' · ' + esc(when) + '</div>';
 }
 function tagChips(n) {
   if (!Array.isArray(n.tags) || !n.tags.length) return '';
   return '<div class="tag-chips">' + n.tags.map(t =>
-    '<button class="tag-chip" data-tag="' + esc(t) + '" title="ဤအကြောင်းအရာဖြင့် ရှာဖွေရန်">#' + esc(t) + '</button>').join('') + '</div>';
+    '<button class="tag-chip" data-tag="' + esc(t) + '" title="ရှာဖွေရန်">#' + esc(t) + '</button>').join('') + '</div>';
 }
 function imageFigure(n, cls, force) {
   if (!force && !n.featured && !n.breaking) return '';
@@ -184,7 +184,7 @@ function checkBadge(check) {
   const st = check && check.status;
   if (st === 'passed') return '<span class="health-badge ok">✓ အောင်မြင်</span>';
   if (st === 'failed') return '<span class="health-badge bad">✕ မအောင်မြင်</span>';
-  return '<span class="health-badge unknown">? မစစ်ဆေးရသေး</span>';
+  return '<span class="health-badge unknown">? —</span>';
 }
 function renderHealth() {
   const delayed = isDelayed();
@@ -193,9 +193,7 @@ function renderHealth() {
   const banner = $('delayedBanner');
   if (banner) {
     banner.hidden = !delayed;
-    if (delayed) banner.innerHTML = '<span class="delayed-label">⚠ Update Delayed / နောက်ကျနေသည်</span>' +
-      '<span>ယနေ့ edition အသစ် မရောက်သေးပါ။ အောက်ပါသတင်းများသည် <b>' + esc(ed || '—') +
-      ' edition</b> ဖြစ်ပြီး နောက်ဆုံး အောင်မြင်သော update မှာ <b>' + esc(fmtDateTime(lastOk)) + '</b> ဖြစ်သည်။</span>';
+    if (delayed) banner.innerHTML = '<span class="delayed-label">⚠ နောက်ကျနေသည်</span><span>' + esc(ed || '—') + ' edition</span>';
   }
   const ind = $('healthIndicator');
   if (ind) {
@@ -205,7 +203,7 @@ function renderHealth() {
       esc(fmtDateTime(lastOk)) + '</b>' +
       (health && health.next_scheduled_update
         ? ' · နောက် update <b>' + esc(fmtDateTime(health.next_scheduled_update)) + '</b>' : '') +
-      ' <button class="health-more" data-view="health">အခြေအနေ အသေးစိတ်</button>';
+      ' <button class="health-more" data-view="health">အသေးစိတ်</button>';
   }
   const el = $('healthSection'); if (!el) return;
   const counts = (health && health.story_counts) || {};
@@ -217,21 +215,18 @@ function renderHealth() {
   const row = (label, value, check) =>
     '<div class="health-row"><span>' + label + '</span><div>' +
     (value ? '<b>' + esc(value) + '</b>' : '') + (check ? checkBadge(check) : '') +
-    (check && check.note ? '<small>' + esc(check.note) + '</small>' : '') + '</div></div>';
+    '' + '</div></div>';
   el.innerHTML = '<div class="section-top"><h2>Update အခြေအနေ</h2><span class="subtle">UPDATE HEALTH</span></div>' +
-    (delayed
-      ? '<p class="health-alert">⚠ Update Delayed / နောက်ကျနေသည် — ယနေ့ edition အသစ် မရောက်သေးပါ။ ပြသနေသော သတင်းများသည် ' + esc(ed) + ' edition ဖြစ်သည်။</p>'
-      : '<p class="trend-note">နောက်ဆုံး update အောင်မြင်ပါသည်။ Edition ရက်စွဲကို အမြဲ ပြသထားသောကြောင့် သတင်းဟောင်းကို သတင်းအသစ်ဟု မှားယူနိုင်မည် မဟုတ်ပါ။</p>') +
+    (delayed ? '<p class="health-alert">⚠ နောက်ကျနေသည် · ' + esc(ed) + ' edition</p>' : '') +
     row('Edition ရက်စွဲ', ed) +
-    row('နောက်ဆုံး အောင်မြင်သော update (Last successful update)', fmtDateTime(lastOk)) +
-    row('နောက် စီစဉ်ထားသော update (Next scheduled)', health ? fmtDateTime(health.next_scheduled_update) : '—') +
-    row('သတင်း စစ်ဆေးမှု (News validation)', '', health && health.news_validation) +
-    row('ရင်းမြစ် link စစ်ဆေးမှု (Source link validation)', '', health && health.source_link_validation) +
+    row('နောက်ဆုံး update', fmtDateTime(lastOk)) +
+    row('နောက် update', health ? fmtDateTime(health.next_scheduled_update) : '—') +
+    row('သတင်း စစ်ဆေးမှု', '', health && health.news_validation) +
+    row('ရင်းမြစ် link စစ်ဆေးမှု', '', health && health.source_link_validation) +
     row('Archive backup', health && health.archive_backup && health.archive_backup.path, health && health.archive_backup) +
-    '<div class="health-row"><span>ကဏ္ဍအလိုက် သတင်းအရေအတွက် (စုစုပေါင်း ' + esc(total) + ' ပုဒ်)</span></div>' +
+    '<div class="health-row"><span>သတင်း ' + esc(total) + ' ပုဒ်</span></div>' +
     '<div class="health-counts">' + countRows + '</div>' +
-    (!health ? '<p class="trend-note">data/health.json ကို ဖတ်၍ မရပါ — edition အချက်အလက်ကိုသာ ပြသထားပြီး စစ်ဆေးမှုရလဒ်များကို မခန့်မှန်းပါ။</p>' : '') +
-    (health && health.note ? '<p class="trend-note">' + esc(health.note) + '</p>' : '');
+    '';
 }
 
 function initNav() {
@@ -239,11 +234,21 @@ function initNav() {
     categories.map(c => '<button class="nav-link" data-view="' + c.id + '"><span class="nav-icon" style="color:' + c.color + '">' + c.icon + '</span>' + esc(c.label) + '</button>').join('');
   $('stats').innerHTML = categories.map(c =>
     '<button class="stat" data-view="' + c.id + '" ' + catStyle(c) + '><div class="stat-top"><span class="stat-icon">' + c.icon + '</span><span class="stat-number">' +
-    latest.filter(n => n.cat === c.id).length + '</span></div><span class="stat-label">' + esc(c.short) + '</span><small>ယနေ့သတင်း</small></button>').join('');
+    latest.filter(n => n.cat === c.id).length + '</span></div><span class="stat-label">' + esc(c.short) + '</span></button>').join('');
   const lead = latest[0];
-  if (lead) $('featured').innerHTML = imageFigure(lead, 'hero-img', true) +
-    '<div class="feature-tag"><i></i> FEATURED BRIEFING</div><h2>' + esc(lead.title) + '</h2><p>' + esc(lead.summary) + '</p>' +
-    '<div class="feature-bottom"><button class="primary" data-read="' + esc(lead.id) + '">အသေးစိတ်ဖတ်ရန်</button><span>' + lead.mins + ' မိနစ်ဖတ်ရှုရန်</span></div>';
+  if (lead) {
+    const heroImg = imageFigure(lead, 'hero-img', true);
+    const lc = getCat(lead.cat);
+    /* No featured image (common: images are only added when verified):
+       render an intentional text-only hero — category mark + edition
+       date panel — instead of an empty/broken image slot. */
+    $('featured').className = 'featured' + (heroImg ? ' has-img' : ' no-img');
+    $('featured').innerHTML = heroImg +
+      (heroImg ? '' : '<div class="hero-noimg" aria-hidden="true"><span class="hero-noimg-icon" style="color:' + lc.color + '">' + lc.icon + '</span>' +
+        '<span class="hero-noimg-meta">' + esc(lc.label) + (editionDate ? ' · ' + esc(editionDate) : '') + '</span></div>') +
+      '<div class="feature-tag"><i></i> FEATURED BRIEFING</div><h2>' + esc(lead.title) + '</h2><p>' + esc(lead.summary) + '</p>' +
+      '<div class="feature-bottom"><button class="primary" data-read="' + esc(lead.id) + '">အသေးစိတ်ဖတ်ရန်</button><span>' + lead.mins + ' မိနစ်ဖတ်ရှုရန်</span></div>';
+  }
   $('briefList').innerHTML = categories.map((c, i) => {
     const n = latest.find(x => x.cat === c.id);
     return n ? '<button class="brief-row" data-read="' + esc(n.id) + '"><span class="brief-num">' + String(i + 1).padStart(2, '0') +
@@ -266,10 +271,10 @@ function execStories() {
   const picked = [];
   (executiveSummary || []).forEach(e => {
     const n = e && byId.get(e.id);
-    if (n && !picked.some(p => p.n.id === n.id)) picked.push({ n, summary: e.summary || n.summary });
+    if (n && !picked.some(p => p.n.id === n.id)) picked.push({ n, summary: e.summary || n.summary, audio_url: e.audio_url || n.audio_url || '' });
   });
   if (picked.length >= 5) return picked.slice(0, 5);
-  const add = n => { if (n && picked.length < 5 && !picked.some(p => p.n.id === n.id)) picked.push({ n, summary: n.summary }) };
+  const add = n => { if (n && picked.length < 5 && !picked.some(p => p.n.id === n.id)) picked.push({ n, summary: n.summary, audio_url: n.audio_url || '' }) };
   latest.filter(n => n.featured).forEach(add);
   categories.forEach(c => add(latest.find(n => n.cat === c.id)));
   latest.forEach(add);
@@ -284,7 +289,9 @@ function renderExecSummary() {
     '<ol class="exec-list">' + items.map((p, i) =>
       '<li class="exec-item' + (readIds.has(p.n.id) ? ' is-read' : '') + '"><span class="exec-num">' + (i + 1) + '</span><div>' +
       '<button class="exec-title" data-read="' + esc(p.n.id) + '">' + esc(p.n.title) + '</button>' +
-      '<p>' + esc(p.summary) + '</p>' + sourceLine(p.n) + '</div></li>').join('') + '</ol>';
+      '<p>' + esc(p.summary) + '</p>' + sourceLine(p.n) +
+      '<button class="tts-btn tts-btn-small" data-tts="' + esc(p.n.id) + '" aria-pressed="false">▶ အသံဖြင့် ဖတ်ရန်</button>' +
+      '</div></li>').join('') + '</ol>';
 }
 
 /* ===== V1.2: trending topics = frequently covered, NOT readership =====
@@ -298,9 +305,20 @@ function recentPool() {
     return !isNaN(t) && base - t >= 0 && base - t < 7 * 864e5;
   });
 }
+/* Generic tags (category names / umbrella terms) always win a raw tag
+   count and tell the reader nothing specific — exclude them from
+   trending so concrete topics (Cisco, Ubuntu, အပစ်ရပ်, ...) surface.
+   Maintain this stoplist when new umbrella tags appear in the data. */
+const GENERIC_TAGS = new Set([
+  'မြန်မာ', 'မြန်မာ့သတင်း', 'မြန်မာနိုင်ငံ', 'နိုင်ငံတကာ', 'သတင်း',
+  'ဆိုက်ဘာလုံခြုံရေး', 'လုံခြုံရေး', 'cve', 'နည်းပညာ', 'ကွန်ပျူတာ',
+  'ai', 'စီးပွားရေး', 'ကွန်ရက်', 'network', 'telecom', 'linux', 'cloud',
+  'automation', 'data centre'
+]);
 function trendingTopics(pool) {
   const map = new Map();
   pool.forEach(n => (Array.isArray(n.tags) ? n.tags : []).forEach(t => {
+    if (GENERIC_TAGS.has(String(t).trim().toLowerCase())) return;
     if (!map.has(t)) map.set(t, { tag: t, stories: new Set(), sources: new Set() });
     const e = map.get(t); e.stories.add(n.id); if (sourceName(n)) e.sources.add(sourceName(n));
   }));
@@ -315,7 +333,6 @@ function renderTrending() {
   if (!topics.length) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
   el.innerHTML = '<div class="section-top"><h2>မကြာခဏ ဖော်ပြခံရသော အကြောင်းအရာများ</h2><span class="subtle">FREQUENTLY COVERED</span></div>' +
-    '<p class="trend-note">နောက်ဆုံး ၇ ရက်အတွင်း သတင်းရင်းမြစ်များက မကြာခဏ ဖော်ပြထားသော အကြောင်းအရာများ ဖြစ်သည်။ ဖတ်ရှုသူ အရေအတွက် (readership) မဟုတ်ပါ။</p>' +
     '<div class="trend-list">' + topics.map(t =>
       '<button class="trend-chip" data-tag="' + esc(t.tag) + '"><b>#' + esc(t.tag) + '</b><small>သတင်း ' + t.stories.size +
       ' ပုဒ် · ရင်းမြစ် ' + t.sources.size + ' ခု</small></button>').join('') + '</div>';
@@ -339,9 +356,7 @@ function renderWeekly() {
   const pool = recentPool();
   const catTotals = categories.map(c => ({ c, n: pool.filter(x => x.cat === c.id).length })).filter(x => x.n);
   const topics = trendingTopics(pool).slice(0, 5);
-  let html = '<div class="section-top"><h2>တစ်ပတ်တာ အနှစ်ချုပ်</h2><span class="subtle">WEEKLY DIGEST</span></div>' +
-    '<p class="trend-note">နောက်ဆုံး ၇ ရက်အတွင်း ရရှိနိုင်သော edition ' + eds.length + ' ခုမှ သတင်း ' + pool.length +
-    ' ပုဒ်ကို အခြေခံ၍ အလိုအလျောက် စုစည်းထားသည်။</p>';
+  let html = '<div class="section-top"><h2>တစ်ပတ်တာ အနှစ်ချုပ်</h2><span class="subtle">WEEKLY DIGEST</span></div>';
   if (catTotals.length) html += '<div class="trend-list">' + catTotals.map(x =>
     '<span class="trend-chip static"><b>' + esc(x.c.short) + '</b><small>' + x.n + ' ပုဒ်</small></span>').join('') + '</div>';
   if (topics.length) html += '<h3 class="weekly-sub">မကြာခဏ ဖော်ပြခံရသော အကြောင်းအရာများ</h3><div class="trend-list">' + topics.map(t =>
@@ -360,7 +375,7 @@ function renderWeekly() {
         esc(getCat(n.cat).short) + (sourceName(n) ? ' · ' + esc(sourceName(n)) : '') + '</small><b>' + esc(n.title) + '</b></span></button>').join('') +
       '</section>';
   });
-  if (!pool.length) html += '<div class="empty">တစ်ပတ်တာ သတင်း မရှိသေးပါ။</div>';
+  if (!pool.length) html += '<div class="empty">သတင်း မရှိပါ။</div>';
   el.innerHTML = html;
 }
 
@@ -402,7 +417,7 @@ function renderCalendar() {
   el.innerHTML = '<div class="cal-head"><button data-cal-nav="-1" aria-label="Previous month">‹</button><b>' + monthNames[m] + ' ' + y +
     '</b><button data-cal-nav="1" aria-label="Next month">›</button></div>' +
     '<div class="cal-week"><span>တနင်္လာ</span><span>အင်္ဂါ</span><span>ဗုဒ္ဓဟူး</span><span>ကြာသပတေး</span><span>သောကြာ</span><span>စနေ</span><span>တနင်္ဂနွေ</span></div>' +
-    '<div class="cal-grid">' + cells + '</div><p class="cal-note">အစက်ပြထားသော ရက်များတွင် သတင်း edition ရှိသည်။</p>';
+    '<div class="cal-grid">' + cells + '</div>';
 }
 
 function setFocus(on) {
@@ -413,7 +428,7 @@ function setFocus(on) {
   $('focusBtn').setAttribute('aria-pressed', focusMode);
   $('focusReader').setAttribute('aria-pressed', focusMode);
   persist('dms-news-focus', focusMode);
-  if (focusMode) toast('အာရုံစိုက်ဖတ်မုဒ် ဖွင့်ပြီးပါပြီ — Esc ဖြင့် ထွက်နိုင်သည်');
+  
 }
 function syncBottomNav() {
   document.querySelectorAll('#bottomNav button[data-bnav]').forEach(b => {
@@ -496,10 +511,10 @@ function render() {
   $('listMode').classList.toggle('selected', mode === 'list');
   $('feed').innerHTML = matches.length ? matches.map(article).join('')
     : '<div class="empty">' + (view === 'saved' && !searching
-      ? 'သိမ်းထားသောသတင်း မရှိသေးပါ။ သတင်းတစ်ပုဒ်၏ ☆ ခလုတ်ကို နှိပ်ပါ။'
+      ? 'သိမ်းထားသောသတင်း မရှိပါ။'
       : readFilter !== 'all' && !searching
-        ? 'ဤစစ်ထုတ်မှုနှင့် ကိုက်ညီသော သတင်း မရှိပါ။'
-        : 'ကိုက်ညီသော သတင်း မတွေ့ပါ။ အခြားစာလုံးဖြင့် ရှာကြည့်ပါ။') + '</div>';
+        ? 'သတင်း မရှိပါ။'
+         : 'သတင်း မတွေ့ပါ။') + '</div>';
 }
 
 function closeMenu() { $('sidebar').classList.remove('open'); $('backdrop').hidden = true }
@@ -546,7 +561,7 @@ async function loadArchive(d) {
     const seen = new Map();
     [...archiveArticles, ...(j.articles || [])].forEach(n => seen.set(n.id, n));
     archiveArticles = [...seen.values()];
-  } catch { showError('ယခင်သတင်း (' + d + ') ကို ဖတ်၍ မရပါ။') }
+  } catch { showError('သတင်း ဖတ်၍ မရပါ။') }
   render();
 }
 function changeView(v) {
@@ -579,49 +594,177 @@ function markRead(id) {
   render();
 }
 
-/* ===== V1.2: text-to-speech (speechSynthesis, my-MM preferred) ===== */
+/* ===== Text-to-speech + pre-generated audio (audit fix 2026-12-25) =====
+   Honest limits: iOS has NO Burmese speechSynthesis voice, so on iPhone
+   the default voice cannot read Burmese intelligibly. When no Burmese
+   voice exists we say so plainly ("ဤစက်မှာ မြန်မာအသံ မရှိပါ") and do
+   not start gibberish playback on the first tap; a second tap forces
+   the default voice for devices where the user still wants to try.
+   The real fix for iPhone is pre-generated audio: if a story (or its
+   executive_summary entry) carries an optional `audio_url`, that file
+   is played with <audio> instead of speechSynthesis. `audio_url` may
+   be https://, a same-site relative path (e.g. audio/2026-12-25-x.mp3),
+   or a data:audio/... URI; absent field = old behaviour (compatible).
+   speechSynthesis hardening: voiceschanged wait, ~150-char chunks
+   (split on ။ then ၊/, then length), onerror on EVERY chunk resetting
+   the button, cancel->speak delay (iOS race), Chrome keep-alive. */
+let ttsAudio = null, ttsKeepAlive = null, ttsGen = 0, ttsForceId = '', ttsForceAt = 0;
+function safeAudioUrl(u) {
+  if (!u || typeof u !== 'string') return '';
+  if (/^data:audio\//i.test(u)) return u;
+  const abs = safeUrl(u); if (abs) return abs;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith('//')) return '';
+  return u; /* same-site relative path */
+}
+function audioUrlFor(n) {
+  const own = safeAudioUrl(n && n.audio_url); if (own) return own;
+  const e = (executiveSummary || []).find(x => x && x.id === (n && n.id));
+  return safeAudioUrl(e && e.audio_url);
+}
 function pickVoice() {
   try {
     const voices = window.speechSynthesis.getVoices() || [];
     return voices.find(v => /^my([-_]|$)/i.test(v.lang || '')) || null;
   } catch { return null }
 }
-function stopTTS() {
-  speakingId = null;
-  try { if (window.speechSynthesis) window.speechSynthesis.cancel() } catch { }
-  document.querySelectorAll('button[data-tts]').forEach(b => { b.textContent = '▶ အသံဖြင့် ဖတ်ရန်'; b.setAttribute('aria-pressed', 'false') });
-}
-function toggleTTS(id) {
-  const note = $('ttsNote');
-  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-    if (note) note.textContent = 'ဤ browser တွင် အသံဖြင့် ဖတ်ခြင်း (text-to-speech) မရနိုင်ပါ။';
-    toast('အသံဖြင့် ဖတ်ခြင်း မရနိုင်ပါ');
-    return;
-  }
-  if (speakingId === id) { stopTTS(); return; }
-  const n = getNews(id); if (!n) return;
-  stopTTS();
-  const voice = pickVoice();
-  if (note) note.textContent = voice
-    ? 'မြန်မာအသံ (' + voice.name + ') ဖြင့် ဖတ်နေသည်။'
-    : 'မြန်မာအသံ မတွေ့ပါ — စက်၏ default အသံဖြင့် ဖတ်မည်၊ အသံထွက် မမှန်နိုင်ပါ။';
-  const chunks = (n.title + '။ ' + n.summary).match(/[^။]+။?/g).map(s => s.trim()).filter(Boolean); /* no lookbehind: older Safari */
-  speakingId = id;
-  document.querySelectorAll('button[data-tts]').forEach(b => { b.textContent = '■ ရပ်ရန်'; b.setAttribute('aria-pressed', 'true') });
-  chunks.forEach((text, i) => {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'my-MM';
-    if (voice) u.voice = voice;
-    if (i === chunks.length - 1) {
-      u.onend = () => { if (speakingId === id) stopTTS() };
-      u.onerror = () => { if (speakingId === id) stopTTS() };
-    }
-    window.speechSynthesis.speak(u);
+/* Chrome/Edge return [] from getVoices() until voiceschanged fires. */
+function waitForVoices() {
+  return new Promise(resolve => {
+    if (!('speechSynthesis' in window)) return resolve();
+    try { if ((window.speechSynthesis.getVoices() || []).length) return resolve(); } catch { return resolve(); }
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    try { window.speechSynthesis.addEventListener('voiceschanged', finish, { once: true }); } catch { }
+    setTimeout(finish, 900);
   });
 }
+function chunkText(text, max) {
+  max = max || 150;
+  const sentences = String(text || '').match(/[^။]+။?/g) || [];
+  const parts = [];
+  sentences.forEach(sent => {
+    let rest = sent.trim();
+    while (rest.length > max) {
+      let cut = -1;
+      const window_ = rest.slice(0, max);
+      ['၊', ',', ';', ' '].forEach(sep => { const i = window_.lastIndexOf(sep); if (i > max * 0.4 && i > cut) cut = i; });
+      if (cut < 0) cut = max - 1;
+      parts.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) parts.push(rest);
+  });
+  /* Merge short neighbours so we do not queue dozens of tiny utterances. */
+  const merged = [];
+  parts.filter(Boolean).forEach(part => {
+    if (merged.length && merged[merged.length - 1].length + 1 + part.length <= max)
+      merged[merged.length - 1] += ' ' + part;
+    else merged.push(part);
+  });
+  return merged;
+}
+function setTtsButtons(playingId) {
+  document.querySelectorAll('button[data-tts]').forEach(b => {
+    const on = playingId && b.dataset.tts === playingId;
+    b.textContent = on ? '■ ရပ်ရန်' : '▶ အသံဖြင့် ဖတ်ရန်';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function stopTTS() {
+  ttsGen++;
+  speakingId = null;
+  if (ttsKeepAlive) { clearInterval(ttsKeepAlive); ttsKeepAlive = null; }
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel() } catch { }
+  if (ttsAudio) { try { ttsAudio.pause(); } catch { } ttsAudio = null; }
+  setTtsButtons(null);
+}
+async function toggleTTS(id, btn) {
+  const note = $('ttsNote');
+  const setNote = msg => { if (note) note.textContent = msg; };
+  if (speakingId === id) { stopTTS(); setNote(''); return; }
+  const n = getNews(id); if (!n) return;
+  stopTTS();
+  const gen = ++ttsGen;
+  /* 1) Pre-generated audio wins whenever the data carries it. */
+  const audioUrl = audioUrlFor(n);
+  if (audioUrl) {
+    const inReader = document.querySelector('audio[data-audio-id="' + id + '"]');
+    ttsAudio = inReader || new Audio(audioUrl);
+    if (!inReader) ttsAudio.src = audioUrl;
+    speakingId = id; setTtsButtons(id);
+    setNote('');
+    ttsAudio.onended = () => { if (gen === ttsGen) { stopTTS(); setNote(''); } };
+    ttsAudio.onerror = () => {
+      if (gen !== ttsGen) return;
+      stopTTS(); setNote('အသံဖိုင် ဖွင့်၍ မရပါ။'); toast('အသံဖိုင် ဖွင့်၍ မရပါ');
+    };
+    try { await ttsAudio.play(); }
+    catch { if (gen === ttsGen) { stopTTS(); setNote('အသံဖိုင် ဖွင့်၍ မရပါ။'); } }
+    return;
+  }
+  /* 2) speechSynthesis fallback. */
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    setNote('မြန်မာအသံ မရှိပါ။');
+    toast('မြန်မာအသံ မရှိပါ');
+    return;
+  }
+  await waitForVoices();
+  if (gen !== ttsGen) return;
+  const voice = pickVoice();
+  const forced = ttsForceId === id && Date.now() - ttsForceAt < 15000;
+  if (!voice && !forced) {
+    ttsForceId = id; ttsForceAt = Date.now();
+    const msg = 'မြန်မာအသံ မရှိပါ။';
+    setNote(msg); toast('မြန်မာအသံ မရှိပါ');
+    return;
+  }
+  ttsForceId = '';
+  setNote('');
+  const execEntry = btn && btn.closest && btn.closest('.exec-item')
+    ? (executiveSummary || []).find(x => x && x.id === id) : null;
+  const text = n.title + '။ ' + ((execEntry && execEntry.summary) || n.summary);
+  const chunks = chunkText(text, 150);
+  speakingId = id; setTtsButtons(id);
+  /* cancel() then speak() immediately loses the first utterance on iOS. */
+  setTimeout(() => {
+    if (gen !== ttsGen) return;
+    chunks.forEach((chunk, i) => {
+      const u = new SpeechSynthesisUtterance(chunk);
+      u.lang = 'my-MM';
+      if (voice) u.voice = voice;
+      u.onerror = ev => {
+        if (gen !== ttsGen) return;
+        if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
+        stopTTS(); setNote('');
+      };
+      if (i === chunks.length - 1) u.onend = () => { if (gen === ttsGen) { stopTTS(); setNote(''); } };
+      window.speechSynthesis.speak(u);
+    });
+    /* Chrome desktop pauses long speech after ~15s; nudge it. Not iOS. */
+    if (!isIOS()) ttsKeepAlive = setInterval(() => {
+      if (gen !== ttsGen) { clearInterval(ttsKeepAlive); ttsKeepAlive = null; return; }
+      try {
+        if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+          window.speechSynthesis.pause(); window.speechSynthesis.resume();
+        }
+      } catch { }
+    }, 10000);
+  }, 150);
+}
+/* Keep the reader <audio controls> and the TTS button in sync. */
+document.addEventListener('pause', e => {
+  const a = e.target;
+  if (a && a.dataset && a.dataset.audioId && speakingId === a.dataset.audioId && !a.ended) {
+    speakingId = null; setTtsButtons(null);
+  }
+}, true);
+document.addEventListener('play', e => {
+  const a = e.target;
+  if (a && a.dataset && a.dataset.audioId) { speakingId = a.dataset.audioId; ttsAudio = a; setTtsButtons(speakingId); }
+}, true);
 
 function openArticle(id) {
-  const n = getNews(id); if (!n) return;
+  const n = getNews(id); if (!n) return false;
   stopTTS();
   markRead(id);
   const related = relatedStories(n, 4);
@@ -629,9 +772,12 @@ function openArticle(id) {
     '<div class="article-meta">' + tag(n) + '<span>' + displayDate(n) + ' · ' + n.mins + ' မိနစ်</span></div>' +
     '<h2>' + esc(n.title) + '</h2>' + imageFigure(n, 'reader-img', true) +
     '<p>' + esc(n.summary) + '</p>' + cveCard(n) + tagChips(n) +
-    '<div class="reader-note">မူရင်းသတင်း — ' + sourceLink(n) + sourceLine(n) + '</div>' +
+    '<div class="reader-note">' + sourceLink(n) + sourceLine(n) + '</div>' +
     '<div class="tts-row"><button class="tts-btn" data-tts="' + esc(id) + '" aria-pressed="false">▶ အသံဖြင့် ဖတ်ရန်</button>' +
     '<span class="tts-note" id="ttsNote"></span></div>' +
+    (audioUrlFor(n)
+      ? '<audio class="story-audio" controls preload="none" data-audio-id="' + esc(id) + '" src="' + esc(audioUrlFor(n)) + '"></audio>'
+      : '') +
     (related.length
       ? '<section class="related"><h3>ဆက်စပ် သတင်းများ</h3>' + related.map(r =>
         '<button class="brief-row related-row" data-read="' + esc(r.x.id) + '"><span class="brief-body"><small>' +
@@ -645,6 +791,7 @@ function openArticle(id) {
     '<button data-share="' + esc(id) + '" aria-label="Copy link or share">↗</button></div></div></div>';
   if (!$('reader').open) $('reader').showModal();
   const rb = $('readerBody'); if (rb && rb.scrollTop !== undefined) rb.scrollTop = 0;
+  return true;
 }
 function showError(msg) { const e = $('loadError'); e.textContent = 'ⓘ ' + msg; e.hidden = false }
 
@@ -658,7 +805,7 @@ document.addEventListener('click', async e => {
     renderCalendar(); return;
   }
   if (b.dataset.calDate) { loadArchive(b.dataset.calDate); return; }
-  if (b.dataset.tts) { toggleTTS(b.dataset.tts); return; }
+  if (b.dataset.tts) { toggleTTS(b.dataset.tts, b); return; }
   if (b.dataset.tag) {
     stopTTS();
     if ($('reader').open) $('reader').close();
@@ -688,7 +835,7 @@ document.addEventListener('click', async e => {
     persist('dms-news-saved', [...bookmarks]);
     render();
     if ($('reader').open) openArticle(id);
-    toast(bookmarks.has(id) ? 'သတင်း သိမ်းပြီးပါပြီ' : 'သိမ်းထားမှု ဖယ်ရှားပြီးပါပြီ');
+    toast(bookmarks.has(id) ? 'သိမ်းပြီး' : 'ဖယ်ပြီး');
     return;
   }
   const shareId = b.dataset.share || b.dataset.sharefb || b.dataset.sharetg;
@@ -700,7 +847,7 @@ document.addEventListener('click', async e => {
     if (b.dataset.sharetg) { window.open('https://t.me/share/url?url=' + u + '&text=' + t, '_blank', 'noopener'); return; }
     if (navigator.share) { try { await navigator.share({ title: n.title, text: n.title, url: url.href }) } catch { } }
     else {
-      try { await navigator.clipboard.writeText(n.title + '\n' + url.href); toast('သတင်း လင့်ခ် ကူးယူပြီးပါပြီ') }
+      try { await navigator.clipboard.writeText(n.title + '\n' + url.href); toast('လင့်ခ် ကူးပြီး') }
       catch { toast('လင့်ခ် ကူးယူ၍ မရပါ') }
     }
   }
@@ -758,12 +905,12 @@ function marketCard(label, item) {
 }
 function renderMarket() {
   const el = $('marketSection'); if (!el) return;
-  const back = '<button class="market-back" data-view="all">← သတင်းများသို့ ပြန်သွားရန်</button>';
+  const back = '<button class="market-back" data-view="all">← သတင်းများ</button>';
   let body = '';
   if (marketState === 'loading' || marketState === 'idle') {
-    body = '<p class="market-note">ဈေးနှုန်းများ ဖတ်နေသည်…</p>';
+    body = '<p class="market-note">…</p>';
   } else if (marketState === 'error' || !market) {
-    body = '<p class="market-note">ဈေးနှုန်း data ကို ဖတ်၍ မရပါ။ internet ပြန်ရချိန်မှာ ထပ်စမ်းကြည့်ပါ။</p>' +
+    body = '<p class="market-note">ဈေးနှုန်း ဖတ်၍ မရပါ။</p>' +
       '<button class="market-back" data-market-retry>↻ ထပ်စမ်းရန်</button>';
   } else {
     const m = market;
@@ -771,12 +918,20 @@ function renderMarket() {
       marketCard('USD (အပြင်ဈေး)', m.usd_parallel) +
       marketCard('USD (CBM)', m.usd_official);
     const fuel = (m.fuel || []).map(f => marketCard(f.label || '', f)).join('');
-    body = (money ? '<h3 class="market-sub">ရွှေနှင့် ဒေါ်လာ</h3><div class="market-grid">' + money + '</div>' : '') +
+    const mDate = (String(m.updated || '').match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
+    const today = yangonNow().date;
+    const staleBadge = !mDate
+      ? '<p class="market-stale" role="alert">⚠ ရက်စွဲ မသိရပါ</p>'
+      : mDate !== today
+        ? '<p class="market-stale" role="alert">⚠ ' + esc(mDate) + ' ဈေးနှုန်း — ယနေ့ဈေး မဟုတ်ပါ</p>'
+        : '<p class="market-date">' + esc(mDate) + '</p>';
+    body = staleBadge +
+      (money ? '<h3 class="market-sub">ရွှေနှင့် ဒေါ်လာ</h3><div class="market-grid">' + money + '</div>' : '') +
       (fuel ? '<h3 class="market-sub">လောင်စာဆီ</h3><div class="market-grid">' + fuel + '</div>' : '') +
-      (!money && !fuel ? '<p class="market-note">ဈေးနှုန်း data မရှိသေးပါ။</p>' : '') +
+      (!money && !fuel ? '<p class="market-note">ဈေးနှုန်း မရှိပါ။</p>' : '') +
       ((m.updated || m.source)
-        ? '<p class="market-src">' + (m.updated ? 'နောက်ဆုံး update: ' + esc(m.updated) : '') +
-          (m.updated && m.source ? ' · ' : '') + (m.source ? 'ရင်းမြစ်: ' + esc(m.source) : '') + '</p>'
+        ? '<p class="market-src">' + (m.updated ? esc(m.updated) : '') +
+          (m.updated && m.source ? ' · ' : '') + (m.source ? esc(m.source) : '') + '</p>'
         : '');
   }
   el.innerHTML = '<div class="section-top"><h2>ဈေးနှုန်းများ</h2><span class="subtle">GOLD · USD · FUEL</span></div>' +
@@ -813,7 +968,26 @@ function registerSW() {
   const okHost = location.protocol === 'https:' ||
     ['localhost', '127.0.0.1'].includes(location.hostname);
   if (!okHost) return; /* file:// preview: fail silently */
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  let updateToastShown = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !updateToastShown) {
+      updateToastShown = true;
+      toast('Update ရပြီ — refresh လုပ်ပါ');
+    }
+  });
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller && !updateToastShown) {
+          updateToastShown = true;
+          toast('Update ရပြီ — refresh လုပ်ပါ');
+        }
+      });
+    });
+  }).catch(() => {});
 }
 
 function pwaPanelVisible() {
@@ -831,39 +1005,36 @@ function renderPwa() {
   if (installBtn) {
     installBtn.hidden = !(deferredInstall || isPreview);
     installBtn.disabled = !deferredInstall;
-    installBtn.textContent = deferredInstall ? '⬇ Install လုပ်ရန်'
-      : '⬇ Install (live site မှာသာ ရမည်)';
+    installBtn.textContent = '⬇ Install';
   }
   const ios = $('pwaIos');
   if (ios) ios.hidden = !((isIOS() && !isStandalone()) || isPreview);
   if (notifyBtn) {
     if (isPreview) {
       notifyBtn.hidden = false; notifyBtn.disabled = true;
-      notifyBtn.textContent = '🔔 အသိပေးချက် (live site မှာသာ ဖွင့်နိုင်မည်)';
+      notifyBtn.textContent = '🔔 အသိပေးချက်';
     } else if (!('Notification' in window)) {
       notifyBtn.hidden = false; notifyBtn.disabled = true;
-      notifyBtn.textContent = '🔔 အသိပေးချက် (ဤ browser မရပါ)';
+      notifyBtn.textContent = '🔔 အသိပေးချက်';
     } else if (Notification.permission === 'granted') {
       notifyBtn.hidden = false; notifyBtn.disabled = true;
-      notifyBtn.textContent = '🔔 အသိပေးချက် ဖွင့်ထားပြီး ✓';
+      notifyBtn.textContent = '🔔 အသိပေးချက် ✓';
     } else if (Notification.permission === 'denied') {
       notifyBtn.hidden = false; notifyBtn.disabled = true;
-      notifyBtn.textContent = '🔔 အသိပေးချက် ပိတ်ထားသည် (browser settings မှာ ပြန်ဖွင့်ပါ)';
+      notifyBtn.textContent = '🔔 အသိပေးချက် ✕';
     } else {
       notifyBtn.hidden = false; notifyBtn.disabled = false;
-      notifyBtn.textContent = '🔔 အသိပေးချက် ဖွင့်ရန်';
+      notifyBtn.textContent = '🔔 အသိပေးချက်';
     }
   }
-  const st = $('pwaStatus');
-  if (st && isStandalone()) st.textContent =
-    'App အဖြစ် install လုပ်ထားပြီးပါပြီ။ Internet မရှိလည်း နောက်ဆုံး edition ကို ဖတ်နိုင်သည် — edition ရက်စွဲကို အမြဲ ပြထားမည်။';
+  const st = $('pwaStatus'); if (st) st.hidden = true;
 }
 
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault(); deferredInstall = e; renderPwa();
 });
 window.addEventListener('appinstalled', () => {
-  deferredInstall = null; toast('DMS News MM install လုပ်ပြီးပါပြီ'); renderPwa();
+  deferredInstall = null; toast('Install ပြီးပါပြီ'); renderPwa();
 });
 
 function bindPwa() {
@@ -883,7 +1054,7 @@ function bindPwa() {
     if (perm === 'granted') {
       persist('dms-news-notify-optin', true);
       if (editionDate) persist('dms-news-last-edition', editionDate);
-      toast('အသိပေးချက် ဖွင့်ပြီးပါပြီ — edition အသစ်ရောက်ရင် app ဖွင့်ချိန်မှာ အသိပေးမည်');
+      toast('အသိပေးချက် ဖွင့်ပြီး');
     }
     renderPwa();
   };
@@ -924,20 +1095,42 @@ async function checkNewEdition() {
     if (ed > seen) {
       persist('dms-news-last-edition', ed);
       try {
-        new Notification('DMS News MM — edition အသစ် ရောက်ပါပြီ', {
-          body: ed + ' edition ကို ဖတ်ရန် app ကို refresh လုပ်ပါ။',
+        new Notification('DMS News MM', {
+          body: ed + ' edition',
           icon: 'icon-192.png', tag: 'dms-edition-' + ed
         });
       } catch { }
-      toast('📰 ' + ed + ' edition အသစ် ရောက်ပါပြီ — refresh လုပ်ပါ');
+      toast('📰 ' + ed + ' edition');
     }
   } catch { }
 }
+
+/* Share deep link #article=<id>: resolve against latest first, then
+   load archive editions (archive-index) and resolve there; if the id
+   is nowhere, say so clearly instead of silently doing nothing. */
+async function openFromHash() {
+  if (!location.hash.startsWith('#article=')) return;
+  let id = location.hash.slice(9);
+  try { id = decodeURIComponent(id); } catch { }
+  if (!id) return;
+  if (openArticle(id)) return;
+  toast('ရှာနေသည်…');
+  await loadAllArchive();
+  if (!openArticle(id)) {
+    showError('သတင်း မတွေ့ပါ။');
+    toast('သတင်း မတွေ့ပါ');
+  }
+}
+window.addEventListener('hashchange', openFromHash);
 
 async function init() {
   const fb = $('jsFallback'); if (fb) fb.hidden = true;
   setTheme(); setFont(); setFocus(focusMode);
   registerSW(); bindPwa(); renderPwa();
+  try {
+    if ('speechSynthesis' in window)
+      window.speechSynthesis.addEventListener('voiceschanged', () => { pickVoice(); });
+  } catch { }
   try {
     const [j, idx, h] = await Promise.all([
       fetchJson('data/latest.json'),
@@ -961,13 +1154,9 @@ async function init() {
       persist('dms-news-last-edition', editionDate);
     checkNewEdition();
     loadRecentArchive(); /* trending / related / weekly pool, in background */
-    if (location.hash.startsWith('#article=')) {
-      const id = location.hash.slice(9);
-      if (getNews(id)) openArticle(id);
-      else loadAllArchive().then(() => openArticle(id));
-    }
+    openFromHash();
   } catch (err) {
-    showError('သတင်း data ကို ဖတ်၍ မရပါ။ ခဏနေမှ ပြန်စမ်းကြည့်ပါ။');
+    showError('သတင်း ဖတ်၍ မရပါ။');
     initNav(); render();
   }
 }
