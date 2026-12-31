@@ -154,7 +154,11 @@
     "တရားမဝင်ဆေးခန်း",
     "ဖမ်းဆီးမှု"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://eng.mpanews.info/wp-content/uploads/2026/12/signal-2026-12-30-09-00-03-558_004.jpg",
+    "credit": "eng.mpanews.info"
+   }
   },
   {
    "id": "2026-12-31-c9131558e5ba",
@@ -172,7 +176,11 @@
     "ICJ",
     "ငြိမ်းချမ်းရေးညီလာခံ"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://burmese.dvb.no/uploads/China_SAC_ea017ba2ee.jpg",
+    "credit": "burmese.dvb.no"
+   }
   },
   {
    "id": "2026-12-31-de8e9a2022b8",
@@ -280,7 +288,11 @@
     "F-35",
     "ရုရှား"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP20349684759235-1798117411.jpg?resize=1920%2C1440",
+    "credit": "aljazeera.com"
+   }
   },
   {
    "id": "2026-12-31-6c1014503ed5",
@@ -316,7 +328,11 @@
     "ပုပ်ရဟန်းမင်းကြီး",
     "ဆွေးနွေးမှု"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/30/2026-12-30-udienza-generale/1798624317187.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.1500.844.jpeg",
+    "credit": "vaticannews.va"
+   }
   },
   {
    "id": "2026-12-31-cea5aaf28d86",
@@ -351,7 +367,11 @@
     "ဝက်သက်",
     "CDC",
     "ကာကွယ်ဆေး"
-   ]
+   ],
+   "image": {
+    "url": "https://wimg.heraldcorp.com/news/cms/2026/12/30/rcv.YNA.20261201.PAF20261201035901009_P1.jpg",
+    "credit": "m.koreaherald.com"
+   }
   },
   {
    "id": "2026-12-31-fae76180fe03",
@@ -385,7 +405,11 @@
     "Android",
     "ဆိုက်ဘာလုံခြုံရေး",
     "post-quantum"
-   ]
+   ],
+   "image": {
+    "url": "https://developer.android.com/static/blog/assets/Strapi_12_28_26_1_c4a6059682_GxRNt.webp",
+    "credit": "developer.android.com"
+   }
   },
   {
    "id": "2026-12-31-d9ff06e9260b",
@@ -403,7 +427,11 @@
     "FDA",
     "နားကြားကိရိယာ"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://metarix.io/news/2026-12-30/card.png",
+    "credit": "metarix.io"
+   }
   },
   {
    "id": "2026-12-31-ec4c3b36117d",
@@ -421,7 +449,11 @@
     "အသက်အတည်ပြုမှု",
     "ကလေးလုံခြုံရေး"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://9to5mac.com/wp-content/uploads/sites/6/2023/12/Apple-Park.jpg?quality=82&strip=all&resize=1200,628",
+    "credit": "9to5Mac"
+   }
   },
   {
    "id": "2026-12-31-9b828192eaa1",
@@ -457,7 +489,11 @@
     "ကလေးလုံခြုံရေး",
     "regulation"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://www.michigan.gov/ag/-/media/Project/Websites/SOM/Images/Global-SOM/Michigangov-OG-Image.png?rev=04d34972184442b1bd24b5efb46cd150&amp;hash=FC903F2A06D17A494AB0B3015AB812FE",
+    "credit": "michigan.gov"
+   }
   },
   {
    "id": "2026-12-31-cbb2cfedcef5",
@@ -493,7 +529,11 @@
     "smartphone",
     "AI camera"
    ],
-   "published_at": "2026-12-29"
+   "published_at": "2026-12-29",
+   "image": {
+    "url": "https://9to5google.com/wp-content/uploads/sites/4/2025/08/Pixel-10-Camera-Coach-UI.jpg?quality=82&strip=all&resize=1200,628",
+    "credit": "9to5google.com"
+   }
   },
   {
    "id": "2026-12-31-4fb50b6b88fd",
@@ -547,7 +587,11 @@
     "AI",
     "ဖမ်းဆီး"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://dam.mediacorp.sg/image/upload/s--ZdHPGX9S--/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/one-cms/images/2021-06/business_1.png?itok=npguKy4y",
+    "credit": "channelnewsasia.com"
+   }
   },
   {
    "id": "2026-12-31-3cce48d172f4",
@@ -583,7 +627,11 @@
     "NVIDIA",
     "mini PC"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://mmx.prnewswire.com/media/MS2031691/AI-TOP-ATOM-on-shelf-AI-TOP-ATOM-on-shelf-1920x1080-1.jpg?id=OA3069457&amp;p=facebook",
+    "credit": "prnewswire.com"
+   }
   },
   {
    "id": "2026-12-31-d3b4f5be9858",
@@ -600,7 +648,11 @@
     "mini PC",
     "local AI",
     "NPU"
-   ]
+   ],
+   "image": {
+    "url": "https://techxreviews.com/wp-content/uploads/2026/12/00_cover_hero-376.jpg",
+    "credit": "techxreviews.com"
+   }
   },
   {
    "id": "2026-12-31-e505a3aca94d",
@@ -635,7 +687,11 @@
     "Qwen",
     "AI model",
     "ပုံဖန်တီးခြင်း"
-   ]
+   ],
+   "image": {
+    "url": "https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=1200&h=630&fit=crop",
+    "credit": "aitrove.ai"
+   }
   },
   {
    "id": "2026-12-31-0efba2a85af6",
@@ -653,7 +709,11 @@
     "Broadcom",
     "AI chip"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://dam.mediacorp.sg/image/upload/s--KuvnDNv7--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2026-12-30T025248Z_2_LYNXMPEMBT04F_RTROPTP_3_USA-STOCKS.JPG?itok=8IYsu9Yr",
+    "credit": "channelnewsasia.com"
+   }
   },
   {
    "id": "2026-12-31-3e47314b7aa4",
@@ -707,7 +767,11 @@
     "data retention",
     "enterprise AI"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://jadid.dev/og/ai-news-2026-12-30.png",
+    "credit": "jadid.dev"
+   }
   },
   {
    "id": "2026-12-31-14175fa681b4",
@@ -742,7 +806,11 @@
     "Ant Group",
     "AI model"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://gpujournal.ai/assets/og-image.png",
+    "credit": "gpujournal.ai"
+   }
   },
   {
    "id": "2026-12-31-50fc185b4dac",
@@ -794,7 +862,11 @@
     "data centre",
     "AI chip"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "http://img.yicaiglobal.com/src/image/2026/12/139898517654213.jpg",
+    "credit": "yicaiglobal.com"
+   }
   },
   {
    "id": "2026-12-31-ec3063038cc7",
@@ -830,7 +902,11 @@
     "ISP",
     "Airtel"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://punchng.com/wp-content/uploads/2026/06/Nigerian-Communications-Commission-NCC.webp",
+    "credit": "punchng.com"
+   }
   },
   {
    "id": "2026-12-31-cea450377f89",
@@ -848,7 +924,11 @@
     "Elisa",
     "mobile data"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://ik.imagekit.io/tp/20220203-elisa-logo-finland.png",
+    "credit": "telecompaper.com"
+   }
   },
   {
    "id": "2026-12-31-e93668898bc8",
@@ -900,6 +980,10 @@
     "affected": "UniFi OS 6.1.12 and earlier, Express 7 5.2.17 and earlier, UniFi OS Server 6.0.24 and earlier",
     "fixed": "6.1.13+ / Express 7 5.2.18+ / UniFi OS Server 6.0.27+",
     "advisory_url": "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6"
+   },
+   "image": {
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixcawg2yWest-jrgYCUn3mLlVOfeXLFNH3xgwKgmzIbjBZkzcjrGKi-MbjcO4XgfvDLB_Y1Ut3mw4PKi_LltQyBK_3CS9Nuht9Mgb0peKYRHGXrK8r5CC09jH-uFYX7Nj_4qm48EWi5g7iOd-Mbb2V-dACHlgmEcO6qaQd2fbOng8mNe9c3Pd_1ZPAawIs/s1600/unifi.jpg",
+    "credit": "thehackernews.com"
    }
   },
   {
@@ -927,6 +1011,10 @@
     "fixed": "14.1-73.32+ / 13.1-63.21+",
     "advisory_url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696939",
     "exploited": true
+   },
+   "image": {
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYXEdywW0acKlyCGyiV7fuvLm3tPOBeQ5Qbs6iMzCRHE3Hfa008lspnDIXdzIvYsKV1jHSabL3Fdo5Dn-CNGTGvMNX22ea0Gn8RXgKgPp7KrotH121r-oblCHHbJOdU9H4pOWxHMPzGAEJ5pCVWXObJTZFC2t87uhHmqiBI1v7K64WpDP0epZipHQt-Kd9/s1600/citrix-breach.jpg",
+    "credit": "thehackernews.com"
    }
   },
   {
@@ -963,7 +1051,11 @@
     "Samba",
     "ဆိုက်ဘာလုံခြုံရေး"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://www.linuxcompatible.org/data/publish/237/c3cffae6c08a7558b1931bac5a1684c754db35/lcsecupd.webp",
+    "credit": "linuxcompatible.org"
+   }
   },
   {
    "id": "2026-12-31-931b703548be",
@@ -999,7 +1091,11 @@
     "monitoring",
     "Uptime Kuma"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://rodak.pro/_astro/cover.CfmBTur7_I8xrh.jpeg",
+    "credit": "rodak.pro"
+   }
   },
   {
    "id": "2026-12-31-7b95e9ff4c20",
@@ -1017,7 +1113,11 @@
     "SUSE",
     "container"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://fosswire.org/og/distros-ship-glibc-openssh-kernel-and-kubernetes-security-fi.png",
+    "credit": "fosswire.org"
+   }
   },
   {
    "id": "2026-12-31-98fd8f02d8a2",
@@ -1034,7 +1134,11 @@
     "network automation",
     "ဆိုက်ဘာလုံခြုံရေး",
     "CI"
-   ]
+   ],
+   "image": {
+    "url": "https://codingislove.com/og/ansible-galaxy-security-incident.jpg",
+    "credit": "codingislove.com"
+   }
   },
   {
    "id": "2026-12-31-bf865536ffef",
@@ -1052,7 +1156,11 @@
     "automation",
     "workflow"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://changelog.t21.dev/og/n8n/3.7.8.png",
+    "credit": "changelog.t21.dev"
+   }
   },
   {
    "id": "2026-12-31-d9c84553ee2a",
@@ -1070,7 +1178,11 @@
     "Zabbix",
     "observability"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://semantix.ai/og/en/news/agentixCenterArticle.png",
+    "credit": "semantix.ai"
+   }
   }
  ],
  "executive_summary": [
