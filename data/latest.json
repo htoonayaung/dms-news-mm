@@ -34,7 +34,12 @@
     "ငြိမ်းချမ်းရေးညီလာခံ",
     "ဒရုန်း",
     "KNLA"
-   ]
+   ],
+   "featured": true,
+   "image": {
+    "url": "https://intelmapper.com/cards/tg_theirrawaddy_71029_p0_map.png",
+    "credit": "intelmapper.com"
+   }
   },
   {
    "id": "2026-12-31-65fb995f039f",
@@ -85,7 +90,12 @@
     "ရန်ကုန်",
     "Countdown",
     "တောင်ကိုရီးယား"
-   ]
+   ],
+   "featured": true,
+   "image": {
+    "url": "https://wimg.heraldcorp.com/news/cms/2026/12/30/news-p.v1.20261230.7409fabae05b4057bae5f3bf96448234_P1.jpg",
+    "credit": "The Korea Herald"
+   }
   },
   {
    "id": "2026-12-31-1efb5e58683b",
@@ -121,7 +131,12 @@
     "အင်းလေး",
     "စစ်အစိုးရ"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "featured": true,
+   "image": {
+    "url": "https://burmese.dvb.no/uploads/Shan_Peace_Conference_bf719a9436.jpg",
+    "credit": "burmese.dvb.no"
+   }
   },
   {
    "id": "2026-12-31-88ccae5bac29",
