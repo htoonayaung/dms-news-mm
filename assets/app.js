@@ -91,11 +91,21 @@ function tagChips(n) {
     '<button class="tag-chip" data-tag="' + esc(t) + '" title="ရှာဖွေရန်">#' + esc(t) + '</button>').join('') + '</div>';
 }
 function imageFigure(n, cls, force) {
-  if (!force && !n.featured && !n.breaking) return '';
   const u = n.image && safeUrl(n.image.url); if (!u) return '';
   const credit = n.image.credit || sourceName(n) || '';
-  return '<figure class="story-img ' + (cls || '') + '"><img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()">' +
+  const hero = cls === 'hero-img';
+  return '<figure class="story-img ' + (cls || '') + '"><img src="' + esc(u) + '" alt="" loading="' + (hero ? 'eager' : 'lazy') + '" referrerpolicy="no-referrer" onload="this.classList.add(\'loaded\')" onerror="this.closest(\'figure\').remove()">' +
     (credit ? '<figcaption>ဓာတ်ပုံ — ' + esc(credit) + '</figcaption>' : '') + '</figure>';
+}
+/* D preview: consistent 16:9 card media. Stories without a verified
+   image get a category placeholder (icon + short label, category colour)
+   instead of a missing/uneven slot — never a guessed photo. */
+function cardMedia(n) {
+  const fig = imageFigure(n, 'card-img', true);
+  if (fig) return fig;
+  const c = getCat(n.cat);
+  return '<div class="story-img card-img card-placeholder" ' + catStyle(c) + ' aria-hidden="true">' +
+    '<span class="placeholder-icon">' + c.icon + '</span><span class="placeholder-label">' + esc(c.short) + '</span></div>';
 }
 
 
@@ -131,10 +141,10 @@ function cveCard(n) {
 
 function article(n) {
   const isRead = readIds.has(n.id);
-  return '<article class="article' + (isRead ? ' is-read' : '') + '">' +
+  return '<article class="article' + (isRead ? ' is-read' : '') + '" ' + catStyle(getCat(n.cat)) + '>' +
+    cardMedia(n) +
     '<div class="article-meta">' + tag(n) + '<span>' + displayDate(n) + ' · ' + n.mins + ' မိနစ်</span>' +
     '<span class="read-badge">' + (isRead ? '✓ ဖတ်ပြီး' : '● မဖတ်ရသေး') + '</span></div>' +
-    imageFigure(n) +
     '<h3><button data-read="' + esc(n.id) + '">' + esc(n.title) + '</button></h3>' +
     '<p class="summary">' + esc(n.summary) + '</p>' + cveCard(n) + sourceLine(n) + tagChips(n) +
     '<div class="article-footer"><button class="read-link" data-read="' + esc(n.id) + '">ဆက်လက်ဖတ်ရှုရန်</button>' + sourceLink(n) +
@@ -235,7 +245,7 @@ function initNav() {
   $('stats').innerHTML = categories.map(c =>
     '<button class="stat" data-view="' + c.id + '" ' + catStyle(c) + '><div class="stat-top"><span class="stat-icon">' + c.icon + '</span><span class="stat-number">' +
     latest.filter(n => n.cat === c.id).length + '</span></div><span class="stat-label">' + esc(c.short) + '</span></button>').join('');
-  const lead = latest[0];
+  const lead = latest.find(n => n.featured && n.image && safeUrl(n.image.url)) || latest.find(n => n.image && safeUrl(n.image.url)) || latest[0];
   if (lead) {
     const heroImg = imageFigure(lead, 'hero-img', true);
     const lc = getCat(lead.cat);
@@ -243,14 +253,15 @@ function initNav() {
        render an intentional text-only hero — category mark + edition
        date panel — instead of an empty/broken image slot. */
     $('featured').className = 'featured' + (heroImg ? ' has-img' : ' no-img');
-    $('featured').innerHTML = heroImg +
+    $('featured').innerHTML = heroImg + '<div class="hero-copy">' +
       (heroImg ? '' : '<div class="hero-noimg" aria-hidden="true"><span class="hero-noimg-icon" style="color:' + lc.color + '">' + lc.icon + '</span>' +
         '<span class="hero-noimg-meta">' + esc(lc.label) + (editionDate ? ' · ' + esc(editionDate) : '') + '</span></div>') +
-      '<div class="feature-tag"><i></i> FEATURED BRIEFING</div><h2>' + esc(lead.title) + '</h2><p>' + esc(lead.summary) + '</p>' +
-      '<div class="feature-bottom"><button class="primary" data-read="' + esc(lead.id) + '">အသေးစိတ်ဖတ်ရန်</button><span>' + lead.mins + ' မိနစ်ဖတ်ရှုရန်</span></div>';
+      '<div class="feature-tag"><i></i> FEATURED BRIEFING · ' + esc(lc.short) + '</div><h2>' + esc(lead.title) + '</h2><p>' + esc(lead.summary) + '</p>' +
+      '<div class="feature-bottom"><button class="primary" data-read="' + esc(lead.id) + '">အသေးစိတ်ဖတ်ရန်</button><span>' + esc(sourceName(lead)) + (sourceName(lead) ? ' · ' : '') + lead.mins + ' မိနစ်ဖတ်ရှုရန်</span></div></div>';
   }
+  const briefExclude = new Set([lead && lead.id, ...(executiveSummary || []).map(e => e && e.id)]);
   $('briefList').innerHTML = categories.map((c, i) => {
-    const n = latest.find(x => x.cat === c.id);
+    const n = latest.find(x => x.cat === c.id && !briefExclude.has(x.id)) || latest.find(x => x.cat === c.id && x.id !== (lead && lead.id));
     return n ? '<button class="brief-row" data-read="' + esc(n.id) + '"><span class="brief-num">' + String(i + 1).padStart(2, '0') +
       '</span><span class="brief-body"><small>' + esc(c.short) + '</small><b>' + esc(n.title) + '</b></span></button>' : '';
   }).join('');
@@ -287,7 +298,9 @@ function renderExecSummary() {
   el.hidden = false;
   el.innerHTML = '<div class="section-top"><h2>ယနေ့ အရေးကြီးဆုံး သတင်း ၅ ပုဒ်</h2><span class="subtle">EXECUTIVE SUMMARY</span></div>' +
     '<ol class="exec-list">' + items.map((p, i) =>
-      '<li class="exec-item' + (readIds.has(p.n.id) ? ' is-read' : '') + '"><span class="exec-num">' + (i + 1) + '</span><div>' +
+      '<li class="exec-item' + (readIds.has(p.n.id) ? ' is-read' : '') + '" ' + catStyle(getCat(p.n.cat)) + '><span class="exec-num">' + (i + 1) + '</span>' +
+      (p.n.image && safeUrl(p.n.image.url) ? '<img class="exec-thumb" src="' + esc(safeUrl(p.n.image.url)) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="exec-thumb exec-thumb-ph" aria-hidden="true">' + getCat(p.n.cat).icon + '</span>') +
+      '<div class="exec-body">' + tag(p.n) +
       '<button class="exec-title" data-read="' + esc(p.n.id) + '">' + esc(p.n.title) + '</button>' +
       '<p>' + esc(p.summary) + '</p>' + sourceLine(p.n) +
       '<button class="tts-btn tts-btn-small" data-tts="' + esc(p.n.id) + '" aria-pressed="false">▶ အသံဖြင့် ဖတ်ရန်</button>' +
@@ -763,6 +776,12 @@ document.addEventListener('play', e => {
   if (a && a.dataset && a.dataset.audioId) { speakingId = a.dataset.audioId; ttsAudio = a; setTtsButtons(speakingId); }
 }, true);
 
+function readerParagraphs(text) {
+  const sentences = String(text || '').match(/[^။]+။?/g) || [String(text || '')];
+  const paras = [];
+  for (let i = 0; i < sentences.length; i += 2) paras.push(sentences.slice(i, i + 2).join(' ').trim());
+  return paras.filter(Boolean).map((para, i) => '<p' + (i === 0 ? ' class="reader-lead"' : '') + '>' + esc(para) + '</p>').join('');
+}
 function openArticle(id) {
   const n = getNews(id); if (!n) return false;
   stopTTS();
@@ -771,7 +790,7 @@ function openArticle(id) {
   $('readerBody').innerHTML = '<div class="reader-body">' +
     '<div class="article-meta">' + tag(n) + '<span>' + displayDate(n) + ' · ' + n.mins + ' မိနစ်</span></div>' +
     '<h2>' + esc(n.title) + '</h2>' + imageFigure(n, 'reader-img', true) +
-    '<p>' + esc(n.summary) + '</p>' + cveCard(n) + tagChips(n) +
+    readerParagraphs(n.summary) + cveCard(n) + tagChips(n) +
     '<div class="reader-note">' + sourceLink(n) + sourceLine(n) + '</div>' +
     '<div class="tts-row"><button class="tts-btn" data-tts="' + esc(id) + '" aria-pressed="false">▶ အသံဖြင့် ဖတ်ရန်</button>' +
     '<span class="tts-note" id="ttsNote"></span></div>' +
