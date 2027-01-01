@@ -109,7 +109,11 @@
     "နှစ်သစ်ကူးပွဲ",
     "Suho"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://biz.chosun.com/resizer/v2/GEZWENZUGZTDOYTCGEZTKZBZG4.png?auth=1721f556521d0616763f7fe74b0d9191119448a3cb683ba5cbfaf9fadfec4e41&width=650&height=341&smart=true",
+    "credit": "biz.chosun.com"
+   }
   },
   {
    "id": "2027-01-01-6069817304bf",
@@ -127,7 +131,11 @@
     "နေအိမ်ဖျက်ဆီးမှု",
     "မီးရထား"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://burmese.dvb.no/uploads/Pyaw_Bwe_Train_Housing_Remove_1348a1d86b.jpg",
+    "credit": "burmese.dvb.no"
+   }
   },
   {
    "id": "2027-01-01-942762d64d35",
@@ -145,7 +153,11 @@
     "နယ်စပ်ဖြတ်သန်းခွင့်",
     "ဖမ်းဆီးမှု"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://burmese.dvb.no/uploads/Chiang_Mai_Border_Pass_Myanmar_arrestedby_Thai_Pholice_72df931d09.jpg",
+    "credit": "burmese.dvb.no"
+   }
   },
   {
    "id": "2027-01-01-d9f044223054",
@@ -366,7 +378,11 @@
     "humanoid robot",
     "NEO"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://themodelpress.com/images/posts/1x-neo-deliveries-friends-family-first.png",
+    "credit": "themodelpress.com"
+   }
   },
   {
    "id": "2027-01-01-c2f1e8dc6afc",
@@ -383,7 +399,11 @@
     "ဆိုက်ဘာလုံခြုံရေး",
     "AI"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://dam.mediacorp.sg/image/upload/s--SGiws32E--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2026-12-30T115206Z_1_LYNXMPEMBT0O9_RTROPTP_3_FRANCE-BUDGET.JPG?itok=892sC59h",
+    "credit": "channelnewsasia.com"
+   }
   },
   {
    "id": "2027-01-01-b44f686baf40",
@@ -401,7 +421,11 @@
     "ဆိုက်ဘာလုံခြုံရေး",
     "data breach"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://3f3bm4nnaefgwrtq8izg16625.edge.naverncp.com/data2/content/image/2026/12/29/.cache/512/20261229501988.jpg",
+    "credit": "kmib.co.kr"
+   }
   },
   {
    "id": "2027-01-01-d7ae93c7f9f1",
@@ -419,7 +443,11 @@
     "ဆိုက်ဘာလုံခြုံရေး",
     "phishing"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://www.bleepstatic.com/content/hl-images/2026/12/31/zoho.jpg",
+    "credit": "bleepingcomputer.com"
+   }
   },
   {
    "id": "2027-01-01-ec8e122692bb",
@@ -437,7 +465,11 @@
     "HEY",
     "data breach"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/37signals.jpg?quality=82&strip=all&resize=1200,628",
+    "credit": "9to5mac.com"
+   }
   },
   {
    "id": "2027-01-01-485fb41a649e",
@@ -455,7 +487,11 @@
     "privacy",
     "settlement"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://images.macrumors.com/t/b1ax-CKFufMVyzxfb0pGRITDi0w=/1600x/article-new/2021/07/siri-glow.png",
+    "credit": "macrumors.com"
+   }
   },
   {
    "id": "2027-01-01-0204d3930db1",
@@ -473,7 +509,11 @@
     "Mac",
     "software update"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://images.macrumors.com/t/G7KM6jPuRrA4MD5VIpjtp7kC4CI=/1920x/article-new/2026/12/office-mac-icons-16x9-1.jpeg",
+    "credit": "macrumors.com"
+   }
   },
   {
    "id": "2027-01-01-54641c34c741",
@@ -491,7 +531,11 @@
     "Mac",
     "open source"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://i.gzn.jp/img/2026/12/31/linux-on-apple-silicon-m1-m6/00.png",
+    "credit": "gigazine.net"
+   }
   },
   {
    "id": "2027-01-01-6d77b414fe4d",
@@ -509,7 +553,11 @@
     "Nvidia RTX",
     "hardware"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/msi-katana-18inch-gaming-laptop-launch-kv.jpg",
+    "credit": "notebookcheck.net"
+   }
   },
   {
    "id": "2027-01-01-46a584b0e49e",
@@ -527,7 +575,11 @@
     "PC hardware",
     "TrendForce"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://img.trendforce.com/Report/2026/12/20261207_094407_gold_dram_contract_price_01.jpg",
+    "credit": "trendforce.com"
+   }
   },
   {
    "id": "2027-01-01-0a08b201716d",
@@ -544,7 +596,11 @@
     "gaming laptop",
     "tablet",
     "OLED"
-   ]
+   ],
+   "image": {
+    "url": "https://techxreviews.com/wp-content/uploads/2026/12/00_cover_hero-382.jpg",
+    "credit": "techxreviews.com"
+   }
   },
   {
    "id": "2027-01-01-02629bb385c4",
@@ -562,7 +618,11 @@
     "AI model",
     "Elon Musk"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://aifrontierpost.com/articles/musk-grok-5-beta-select-users-dec30/cover.webp",
+    "credit": "aifrontierpost.com"
+   }
   },
   {
    "id": "2027-01-01-00fb502dbd92",
@@ -579,7 +639,11 @@
     "California",
     "AI provenance"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://growthengineer.ai/img/news/california-ai-provenance-rules-reach-platforms-and-model-hosts-january-1.jpg",
+    "credit": "growthengineer.ai"
+   }
   },
   {
    "id": "2027-01-01-25914b7a235a",
@@ -596,7 +660,11 @@
     "AI model",
     "ဆိုက်ဘာလုံခြုံရေး",
     "benchmark"
-   ]
+   ],
+   "image": {
+    "url": "https://cdn.mos.cms.futurecdn.net/76X9BfrdAv6tdq5QJv77CX-1920-80.jpg",
+    "credit": "spokanetribune.com"
+   }
   },
   {
    "id": "2027-01-01-1ddf0fad47cf",
@@ -614,7 +682,11 @@
     "New York",
     "frontier AI"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://chipdispatch.com/media/ef/efc54f208c4c401b.1280.webp",
+    "credit": "chipdispatch.com"
+   }
   },
   {
    "id": "2027-01-01-4d503cc94325",
@@ -632,7 +704,11 @@
     "AI safety",
     "AI agent"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://th-i.thgim.com/public/incoming/umbwyc/article71875173.ece/alternates/LANDSCAPE_1200/2026-12-14T110008Z_1304374198_RC2C0PAYJVTW_RTRMADP_3_USA-CYBERSECURITY-AI.JPG",
+    "credit": "thehindu.com"
+   }
   },
   {
    "id": "2027-01-01-b2690aa62664",
@@ -650,7 +726,11 @@
     "AI device",
     "smart glasses"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://www.pymnts.com/wp-content/uploads/2026/12/AI-devices-smart-glasses-1.jpeg",
+    "credit": "pymnts.com"
+   }
   },
   {
    "id": "2027-01-01-75d7a51307bb",
@@ -686,7 +766,11 @@
     "5G",
     "Nvidia"
    ],
-   "published_at": "2026-12-30"
+   "published_at": "2026-12-30",
+   "image": {
+    "url": "https://media.assettype.com/outlookbusiness/2026-12-30/ry20awsc/Pic-1-Samar-Mittal-Nokia.JPG?w=1200&amp;ar=40%3A21&amp;auto=format%2Ccompress&amp;ogImage=true&amp;mode=crop&amp;enlarge=true&amp;overlay=false&amp;overlay_position=bottom&amp;overlay_width=100",
+    "credit": "outlookbusiness.com"
+   }
   },
   {
    "id": "2027-01-01-6705455307c9",
@@ -749,7 +833,11 @@
     "data breach",
     "network"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKwIBLoVFPJQfW-Txeu4HEKZ0ieC2oBKZ0VlVUgDAtxZPtKfxiKN8KKqzTnp4snEHaKuxqkRpGvI7LupC99XHoTUagF8y0UaRpwwkqPccxIxEukWY4jWYjX9Gfde6gnIftp6kzVhmkqV8Vr3mqxj53sxUr_xtsVZWohBVyfva0gpbMfVzZgGUR9YelNEWZ/s1600/zero.jpg",
+    "credit": "thehackernews.com"
+   }
   },
   {
    "id": "2027-01-01-aa34e1c5009a",
@@ -774,6 +862,10 @@
     "affected": "glibc 2.2-2.44",
     "fixed": "2.45 (distro backports released 2026-12-08)",
     "advisory_url": "https://sourceware.org/pipermail/glibc-cvs/2026q4/092003.html"
+   },
+   "image": {
+    "url": "https://forethreat.com/media/2026/12/fc63f35be881cc04-glibc-output-charset-zd130-hero.jpg",
+    "credit": "forethreat.com"
    }
   },
   {
@@ -799,6 +891,10 @@
     "cvss": 8.5,
     "affected": "Vim before 9.2.1608 (terminal, Unix-like)",
     "fixed": "9.2.1608"
+   },
+   "image": {
+    "url": "https://www.bleepstatic.com/content/hl-images/2026/12/30/Document_triggers_terminal.jpg",
+    "credit": "bleepingcomputer.com"
    }
   },
   {
@@ -896,7 +992,11 @@
     "AI agent",
     "workflow"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://repository-images.githubusercontent.com/193215554/3cea2e13-a29e-4c00-b7c8-e108f696e07c",
+    "credit": "github.com"
+   }
   },
   {
    "id": "2027-01-01-5baf9f6a5e62",
@@ -919,6 +1019,10 @@
     "id": "CVE-2026-146619",
     "affected": "Ansible Automation Hub / Galaxy NG importer",
     "fixed": "run_ansible_doc=False and run_ansible_lint=False"
+   },
+   "image": {
+    "url": "https://severitydaily.com/wp-content/uploads/2026/12/ansible-galaxy-breach-december-28-2026-confirmed-import-worker-run-ansible-doc-d.png",
+    "credit": "severitydaily.com"
    }
   },
   {
@@ -937,7 +1041,11 @@
     "SRE",
     "network automation"
    ],
-   "published_at": "2026-12-31"
+   "published_at": "2026-12-31",
+   "image": {
+    "url": "https://dispatch2170.com/media/images/ai-agent-network.width-1200.format-jpeg.jpegquality-85.jpg",
+    "credit": "dispatch2170.com"
+   }
   }
  ],
  "executive_summary": [
