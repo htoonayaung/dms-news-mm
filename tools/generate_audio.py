@@ -111,6 +111,7 @@ def patch_tls():
 async def synth(text, voice, rate, out_path):
     import edge_tts
     proxy = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY")
+    out_path.parent.mkdir(parents=True, exist_ok=True)  # samples/ may not exist in CI
     blobs = []
     for part in sentences(text):
         tmp = out_path.with_suffix(".part.mp3")
@@ -174,8 +175,11 @@ def main():
     if make_samples:
         for name, voice, rate in SAMPLE_VARIANTS:
             rel = f"audio/samples/{date}-exec-1-{name}.mp3"
-            asyncio.run(synth(jobs[0]["text"], voice, rate, SITE / rel))
-            print(f"wrote {rel} ({(SITE / rel).stat().st_size} bytes)")
+            try:  # samples must never kill the real exec audio
+                asyncio.run(synth(jobs[0]["text"], voice, rate, SITE / rel))
+                print(f"wrote {rel} ({(SITE / rel).stat().st_size} bytes)")
+            except Exception as e:
+                print(f"WARN sample {rel} failed: {e}")
 
     for j in jobs:
         j["e"]["audio_url"] = j["rel"]
