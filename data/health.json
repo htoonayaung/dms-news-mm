@@ -1,32 +1,32 @@
 {
  "status": "ok",
- "last_successful_update": "2027-01-01T07:22:34+06:30",
- "next_scheduled_update": "2027-01-02T07:15:00+06:30",
- "edition_date": "2027-01-01",
+ "last_successful_update": "2027-01-02T07:19:29+06:30",
+ "next_scheduled_update": "2027-01-03T07:15:00+06:30",
+ "edition_date": "2027-01-02",
  "story_counts": {
-  "mm": 8,
-  "world": 10,
-  "tech": 7,
-  "computer": 5,
-  "ai": 6,
+  "mm": 7,
+  "world": 9,
+  "tech": 5,
+  "computer": 6,
+  "ai": 8,
   "network": 3,
-  "security": 5,
-  "linux": 3,
-  "automation": 3,
-  "total": 50
+  "security": 3,
+  "linux": 4,
+  "automation": 2,
+  "total": 47
  },
  "news_validation": {
   "status": "passed",
-  "note": "JSON valid; သတင်း 50 ပုဒ်၊ id မထပ်၊ title/summary/category ပြည့်စုံ၊ executive summary 5 ပုဒ် id မှန်သည်"
+  "note": "JSON valid; သတင်း 47 ပုဒ်၊ id မထပ်၊ title/summary/category ပြည့်စုံ၊ executive summary 5 ပုဒ် id မှန်သည်"
  },
  "source_link_validation": {
   "status": "passed",
-  "note": "သတင်း 50 ပုဒ်လုံး source_url ရှိပြီး http(s) ပုံစံ မှန်သည် (link ကို live fetch လုပ်၍ စစ်ထားခြင်း မဟုတ်ပါ)"
+  "note": "သတင်း 47 ပုဒ်လုံး source_url ရှိပြီး http(s) ပုံစံ မှန်သည် (link ကို live fetch လုပ်၍ စစ်ထားခြင်း မဟုတ်ပါ)"
  },
  "archive_backup": {
   "status": "passed",
-  "note": "archive/2027-01-01.json ရှိပြီး latest.json နှင့် တူညီသည်; archive-index တွင် ပါဝင်သည်",
-  "path": "archive/2027-01-01.json"
+  "note": "archive/2027-01-02.json ရှိပြီး latest.json နှင့် တူညီသည်; archive-index တွင် ပါဝင်သည်",
+  "path": "archive/2027-01-02.json"
  },
- "checked_at": "2027-01-01T07:22:34+06:30"
+ "checked_at": "2027-01-02T07:19:29+06:30"
 }
